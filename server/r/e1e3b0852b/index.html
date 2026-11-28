@@ -83,6 +83,18 @@
   .cv-metric{background:#faf8f3;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:130px}
   .cv-metric .lbl{font-size:11px;color:var(--muted)}
   .cv-metric .val{font-size:20px;font-weight:600;margin-top:2px}
+  .sb{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:4px 0 12px;width:100%}
+  .sb h4{margin:6px 0 6px;font-size:13px}
+  .sb-stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--chip);margin:4px 0 8px}
+  .sb-stack>i{display:block;height:100%}
+  .sb-stages{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .sb-stage{flex:1 1 170px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  .sb-stage .lbl{font-size:11px;color:var(--muted)}.sb-stage .val{font-size:18px;font-weight:600}
+  .sb-key{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  .sb-bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:3px;min-width:70px}
+  .sb-bar>i{display:block;height:100%;background:var(--ok)}
+  .sb table th,.sb table td{font-size:12px;padding:5px 7px}.sb .num{text-align:right;white-space:nowrap}
+  .sb .note{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.45}
   .cv-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);margin:0 0 10px}
   .cv-muni{border-bottom:1px solid var(--line)}
   .cv-mhead{display:flex;align-items:center;gap:10px;padding:9px 4px;cursor:pointer}
@@ -505,7 +517,7 @@ async function boot(){
   initUI();
   await loadRefs();
   await loadFlags();                       // review flags first: Browse and the record modal draw their pills from this cache
-  await Promise.all([loadTracker(),loadCoverage(),runBrowse(),runPeople(),loadProposals()]);
+  await Promise.all([loadTracker(),loadCoverage(),loadScoreboard(),runBrowse(),runPeople(),loadProposals()]);
 }
 
 /* ---------- UI ---------- */
@@ -601,8 +613,9 @@ function fillBrowseParish(){const mid=$("#b_muni").value,list=mid?PARISHES.filte
 async function loadTracker(){
   const {data:fv}=await sb.from("fv_index").select("parish_canonical,has_baptism,has_marriage,has_burial");
   FV={};(fv||[]).forEach(r=>{const k=norm(r.parish_canonical),d=FV[k]||(FV[k]={b:false,m:false,d:false});if(r.has_baptism==='Y')d.b=true;if(r.has_marriage==='Y')d.m=true;if(r.has_burial==='Y')d.d=true;});
-  const evs=await fetchAll(()=>sb.from("events").select("municipality_id").not("municipality_id","is",null).order("event_id")); // 1000-row cap -> fetchAll
-  HELD={};(evs||[]).forEach(e=>{const k=norm(muniName(e.municipality_id));if(k)HELD[k]=(HELD[k]||0)+1;});
+  const evs=await fetchAll(()=>sb.from("events").select("municipality_id,event_type,voided").order("event_id")); // 1000-row cap -> fetchAll; rows with no commune kept for the scoreboard
+  const VVT=["baptism","marriage","burial","death","civil_birth","civil_marriage","civil_death"];
+  HELD={};VV_EVT=[];(evs||[]).forEach(e=>{if(e.municipality_id){const k=norm(muniName(e.municipality_id));if(k)HELD[k]=(HELD[k]||0)+1;}if(!e.voided&&VVT.includes(e.event_type))VV_EVT.push(e.municipality_id||null);});
   if(typeof COV_BY_MUNI!=="undefined"&&COV_BY_MUNI.length){renderCoverage();renderMetrics();} // repaint rows + KPI tiles so Held/FV land once events are tallied
 }
 /* v1 municipality tracker render/edit code removed 2026-06-29 — superseded by the v2 coverage viewer (cvMuniRow et al). */
@@ -2020,15 +2033,68 @@ async function loadCoverage(){
   cvEnsurePop();renderMetrics();renderCoverage();
 }
 function metric(l,v){return `<div class="cv-metric"><div class="lbl">${esc(l)}</div><div class="val">${esc(String(v))}</div></div>`;}
+/* ---------- research tracker scoreboard (lane 4 item 25, 28 Nov 2026): read live from v_tracker_headline ---------- */
+let TH_ROWS=null,TH_ERR=null,TH_AT=null,VV_EVT=null;
+const TIER_DEF={
+  1:"Earliest registers (before 1650) in a core commune, with a documented line or many unread leads as well.",
+  2:"Earliest registers in a core commune, with a lighter second signal: a few unread leads or a line in the next period.",
+  3:"Earliest registers in a core commune with nothing else, or the main period of line L1 or L2.",
+  4:"Earliest registers in any commune with an early Van Vlaenderen record, or a documented line's own period.",
+  5:"A line in a neighbouring period, or 1650-1699 registers of an early-record commune, plus unread leads.",
+  6:"No early-record or line signal beyond a light one; scored mostly by unread leads.",
+  7:"Connie's Brabant and Brussels communes, grouped together whatever they score.",
+  8:"No early records, no documented line and no unread leads."};
+const SB_STAGE=[
+  {k:1,t:"1. Books not yet identified",d:"Van Vlaenderen records, no book list yet",c:"#c9c2b2"},
+  {k:2,t:"2. Books identified, none swept",d:"book list in, no sweep started",c:"var(--accent2)"},
+  {k:3,t:"3. Sweeping, leads being read",d:"at least one book swept or started",c:"var(--warn)"},
+  {k:4,t:"4. Fully extracted",d:"every available book swept, no unread lead, no index link owed",c:"var(--ok)"}];
+async function loadScoreboard(){
+  TH_ERR=null;TH_ROWS=null;renderMetrics();
+  const {data,error}=await sb.from("v_tracker_headline").select("*");
+  if(error)TH_ERR=error.message;else{TH_ROWS=data||[];TH_AT=new Date();}
+  renderMetrics();
+}
+window.loadScoreboard=loadScoreboard;
+function sbN(v){return Number(v||0).toLocaleString("en-US");}
+function sbBar(done,total){const p=total>0?Math.min(100,100*done/total):0;return `<div class="sb-bar" title="${p.toFixed(1)}%"><i style="width:${p.toFixed(1)}%"></i></div>`;}
+function sbOf(done,total){return `${sbN(done)} <span class="muted" style="font-weight:400">of ${sbN(total)}</span>${sbBar(Number(done),Number(total))}`;}
 function renderMetrics(){
-  let held=0,pull=0,scan=0;
-  if(typeof HELD!=="undefined")Object.values(HELD).forEach(v=>held+=v||0);
-  Object.values(WL_BY_MUNI).forEach(w=>{pull+=w.pull||0;scan+=w.scan||0;});
-  $("#c_metrics").innerHTML=
-    metric("Municipalities",COV_BY_MUNI.length)+
-    metric("Records held",held)+
-    metric("Leads to pull",pull)+
-    metric("Indexes to scan",scan);
+  const el=$("#c_metrics");if(!el)return;
+  if(TH_ERR){el.innerHTML=`<p class="msg err show">Scoreboard could not load: ${esc(TH_ERR)} <span class="link" onclick="loadScoreboard()">try again</span></p>`;return;}
+  if(!TH_ROWS){el.innerHTML='<p class="muted" style="font-size:12px;margin:4px 0 12px">Loading the scoreboard (a few seconds)&hellip;</p>';return;}
+  const tiers=TH_ROWS.filter(r=>r.level==="tier").sort((a,b)=>a.tier-b.tier);
+  const comm=TH_ROWS.filter(r=>r.level==="commune");
+  const covIds=new Set(comm.map(r=>r.key));
+  const st={1:0,2:0,3:0,4:0},offline=[];
+  comm.forEach(r=>{const av=+r.segs_available,sw=+r.swept;
+    if(av===0){if(+r.unavailable>0)offline.push(r.label);else st[1]++;return;}
+    if(sw===av&&+r.leads_unread===0&&+r.index_link_owed===0)st[4]++;
+    else if(sw===0&&+r.in_progress===0)st[2]++;else st[3]++;});
+  const s1=new Set();let s1Ev=0,noMuni=0,vvAll=0;
+  (VV_EVT||[]).forEach(m=>{vvAll++;if(!m){noMuni++;return;}if(!covIds.has(m)){s1.add(m);s1Ev++;}});
+  st[1]+=s1.size;
+  const nComm=comm.length+s1.size;
+  const sum=k=>tiers.reduce((a,r)=>a+Number(r[k]||0),0);
+  const T={ev:sum("live_vv_events"),acts:sum("acts_read"),leads:sum("leads_unread"),owed:sum("index_link_owed"),av:sum("segs_available"),sw:sum("swept"),off:sum("unavailable")};
+  const best={};comm.forEach(r=>{best[r.tier]=(best[r.tier]||0)+1;});
+  const stack=SB_STAGE.map(s=>`<i style="width:${nComm?100*st[s.k]/nComm:0}%;background:${s.c}" title="${esc(s.t)}: ${st[s.k]}"></i>`).join("");
+  const stages=SB_STAGE.map(s=>`<div class="sb-stage"><div class="lbl"><span class="sb-key" style="background:${s.c}"></span>${esc(s.t)}</div><div class="val">${sbN(st[s.k])} <span class="muted" style="font-size:12px;font-weight:400">of ${sbN(nComm)} communes</span></div><div class="lbl">${esc(s.d)}</div></div>`).join("");
+  const heads=[["Acts in hand",sbOf(T.acts,T.ev),"of the Van Vlaenderen events in the table"],["Books swept",sbOf(T.sw,T.av),"of the books online"],["Leads unread",sbN(T.leads),"events known from an index, act not yet in hand"],["Index links owed",sbN(T.owed),"acts in hand still missing their index link"]]
+    .map(h=>`<div class="sb-stage"><div class="lbl">${h[0]}</div><div class="val">${h[1]}</div><div class="lbl">${h[2]}</div></div>`).join("");
+  const rows=tiers.map(r=>`<tr><td><b>${r.tier}</b></td><td>${esc(TIER_DEF[r.tier]||r.label)}<div class="muted" style="font-size:11px">${esc(r.label)}</div></td><td class="num">${sbN(best[r.tier]||0)}</td><td>${sbOf(r.swept,r.segs_available)}</td><td>${sbOf(r.acts_read,r.live_vv_events)}</td><td class="num">${sbN(r.leads_unread)}</td><td class="num">${sbN(r.index_link_owed)}</td><td class="num">${sbN(r.unavailable)}</td></tr>`).join("");
+  const tot=`<tr><td></td><td><b>All tiers</b></td><td class="num"><b>${sbN(comm.length)}</b></td><td>${sbOf(T.sw,T.av)}</td><td>${sbOf(T.acts,T.ev)}</td><td class="num"><b>${sbN(T.leads)}</b></td><td class="num"><b>${sbN(T.owed)}</b></td><td class="num"><b>${sbN(T.off)}</b></td></tr>`;
+  const outside=VV_EVT?Math.max(0,vvAll-T.ev-noMuni-s1Ev):null;
+  el.innerHTML=`<div class="sb">
+   <h4>Where each commune stands <span class="muted" style="font-weight:400">(${sbN(nComm)} communes with a book list or a Van Vlaenderen record)</span></h4>
+   <div class="sb-stack">${stack}</div><div class="sb-stages">${stages}</div>
+   ${offline.length?`<p class="note">Not in a stage: ${offline.length} commune${offline.length>1?"s":""} where every listed book is offline (${esc(offline.join(", "))}).</p>`:""}
+   <h4>Overall</h4><div class="sb-stages">${heads}</div>
+   <h4>By priority tier</h4>
+   <table><thead><tr><th>Tier</th><th>What puts a commune here</th><th class="num">Communes</th><th>Books swept</th><th>Acts in hand</th><th class="num">Leads unread</th><th class="num">Index links owed</th><th class="num">Books not online</th></tr></thead><tbody>${rows}${tot}</tbody></table>
+   <p class="note"><b>How to read this.</b> Each commune, record class and period gets a score: (early-record points + documented-line points) &times; area weight + a bonus for unread leads, and the tier follows the score; Connie's block is grouped whatever it scores. A commune is counted once, in its best tier; its books, acts and leads are counted in the tier of their own class and period. A book shared by several rows is counted once per tier. "Books swept" counts books online on AGATHA; offline books are only in the last column.</p>
+   <p class="note"><b>Left out.</b> Stage 1 communes are counted above, but their records are not in the table${s1Ev?` (${sbN(s1Ev)} events)`:""}${noMuni?`; ${sbN(noMuni)} event${noMuni>1?"s have":" has"} no commune`:""}${outside!=null?`; ${sbN(outside)} events are undated or fall outside the periods (parish to 1796, civil 1796 to 1920)`:""}. Years with no book listed at all show only as gaps in a commune's list below. Read ${TH_AT?esc(TH_AT.toLocaleString()):""}. <span class="link" onclick="loadScoreboard()">Refresh</span></p>
+  </div>`;
 }
 function cvMuniFlags(m){
   let hasVV=false,inProg=false,allDead=true;
