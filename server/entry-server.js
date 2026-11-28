@@ -14126,7 +14126,7 @@ const styles = {
   attributionDim,
   licenseLink
 };
-const buildDate = "2026-11-23";
+const buildDate = "2026-11-28";
 function formatBuildDate(iso, locale) {
   try {
     const d = /* @__PURE__ */ new Date(iso + "T00:00:00Z");

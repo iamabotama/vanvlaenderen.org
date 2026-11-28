@@ -2340,9 +2340,11 @@ async function cvRefreshMuni(id){
 
 let WL_ROWS=[],WL_BY_MUNI={};
 async function loadWorklist(){
-  const {data,error}=await sb.from("v_worklist").select("municipality_id,municipality,arrondissement,parish_id,parish_name,scope_kind,record_class,task_type,era,item_count,rank").order("rank").order("item_count",{ascending:false});
-  const b=$("#wl_body");
-  if(error){if(b)b.innerHTML='<tr><td colspan="5" class="muted">Could not load worklist: '+esc(error.message)+'</td></tr>';return;}
+  // 1000-row cap -> fetchAll (v_worklist is ~2000 rows; a single select silently dropped every pull_act row and undercounted the tiles).
+  // Trailing orders make the paging order total so no row is skipped or repeated across pages.
+  const b=$("#wl_body");let data;
+  try{data=await fetchAll(()=>sb.from("v_worklist").select("municipality_id,municipality,arrondissement,parish_id,parish_name,scope_kind,record_class,task_type,era,item_count,rank").order("rank").order("item_count",{ascending:false}).order("municipality_id").order("parish_id").order("scope_kind").order("record_class").order("task_type").order("era"));}
+  catch(error){if(b)b.innerHTML='<tr><td colspan="5" class="muted">Could not load worklist: '+esc(error.message||String(error))+'</td></tr>';return;}
   WL_ROWS=data||[];
   WL_BY_MUNI={};
   WL_ROWS.forEach(r=>{const w=WL_BY_MUNI[r.municipality_id]||(WL_BY_MUNI[r.municipality_id]={scan:0,page_pre:0,pull:0,page_post:0});
