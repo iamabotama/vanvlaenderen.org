@@ -1,4 +1,4 @@
-> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-11-23 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:a41953a03addabea`
+> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-11-28 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:802d3481bce76a7a`
 
 ---
 name: vanvlaenderen-record-collection
@@ -17,7 +17,13 @@ description: >
   curator review. Do NOT use for the findings or source-note layers; this is the
   structured vital-records layer only.
 ---
-<!-- skill-revision: 2026-11-23.a4e22317 -->
+<!-- skill-revision: 2026-11-28.4759ad97 -->
+
+<!-- Revised 2026-11-28 (lane 4 item 6 part 3; Michael's go 28 Nov 13:54 PT, "A to both"): rail 17 and "Reading an index"
+section 4 state the inverted filing: `surname` keeps the clerk's letters ("Vlaenderen van"), `canonical_surname` carries
+"Van Vlaenderen" (ruling of 15 Nov, issues log 108; proposals 688 to 690 were refused at apply); rail 4 points there. Rail 7
+no longer says a possibly-living person gets no PER row (clause withdrawn by Michael 1 Nov 2026, ARCHITECTURE section 3.10).
+Detail: Operational/item6-part3-redlines-2026-11-28.md. -->
 
 <!-- Revised 2026-11-21 (Michael's rule, 21 Nov 20:06 PT; timing option A, 20:38 PT): rail 24 added, every record carries a
 citation a third party can follow to an outside institution; regests are their own source rows; check-external-locator.sql
@@ -602,6 +608,13 @@ your reading disagree on a **number**, assume you are wrong and ask. Where they
 disagree on **structure** — who is the child, which register — the record is the
 weaker party, because that is where ingest bugs live.
 
+**Inverted filings (copy this into every reader or builder brief for an index or a
+civil table).** An index that files the particle after the name ("Vlaenderen van,
+Jossine") gives `name_as_written` "Jossine Vlaenderen van", `surname` "Vlaenderen
+van" and `canonical_surname` "Van Vlaenderen" (rail 17). Do not standardise the
+surname to "Van Vlaenderen": the apply refuses it. A builder's surname function
+leaves such a surname as filed apart from its case.
+
 ## Discipline rails (non-negotiable)
 
 1. Never invent. Names, dates, shelfmarks, URLs come only from what is in front
@@ -628,7 +641,8 @@ weaker party, because that is where ingest bugs live.
    the letters the clerk wrote (case, particle, abbreviation, grammatical case), never
    a re-spelling: a variant spelling of a bearer's surname (van Vlanderen, Vlaendere,
    Deflandre) stays in `surname`, and `canonical_surname` alone collapses it (Michael,
-   6 Nov 2026). `Van Vlaenderen` free-standing; `van Vlaenderen` as a
+   6 Nov 2026). An inverted filing ("Vlaenderen van") keeps the clerk's word order in
+   `surname`: rail 17. `Van Vlaenderen` free-standing; `van Vlaenderen` as a
    particle in a Latin/Dutch phrase.
 5. Capture gaps. Missing or undigitized year ranges go in
    `research_progress.coverage` as per-segment registers (`available:false`).
@@ -641,11 +655,14 @@ weaker party, because that is where ingest bugs live.
    MORE than 75; deaths and burials are not gated. The editor and the DB trigger
    both enforce it. An admitted act can still name people who may be alive (a
    1950 marriage names the bride and legitimated children): enter every one of
-   them (rail 16), add "possibly living (b. c. YYYY)" to the participant notes
-   for anyone born within 100 years with no known death, never create or link a
-   PER row for them, and never carry them to the site or any outbound document
-   (ARCHITECTURE §3.10). The database is sign-in only; that is why names may
-   stay in the record.
+   them (rail 16) and add "possibly living (b. c. YYYY)" to the participant notes
+   for anyone born within 100 years with no known death. Like anyone named in an
+   admitted act, they may be given a derived PER (ARCHITECTURE §3.12.1; Michael,
+   1 Nov 2026, withdrawing the earlier "no PER row" clause): persons are derived
+   from assertions, never entered by hand, and the `trg_persons_living` guard still
+   refuses a hand-entered PER row with a birth year inside 100 years and no death
+   year. Never carry them to the site or any outbound document (ARCHITECTURE
+   §3.10). The database is sign-in only; that is why names may stay in the record.
 8. Submitter notes are not record content. A note to the curator rides on the
    proposal (`submitter_note`), never inside the event; promote anything worth
    keeping into the record's own `notes` consciously.
@@ -771,8 +788,18 @@ weaker party, because that is where ingest bugs live.
    into the field. Write "Jean Vanvlaenderen", not "Vanvlaenderen Jean", and
    "Pierre François Vlaenderen (Van)", not "Vlaenderen (Van), Pierre François".
    Keep the clerk's spelling, spacing and capitalisation exactly ("Vanvlaender",
-   "henri", "VanVlaenderen" stay as written); only the ORDER is normalised. The
-   field holds what the source writes for this person, no more. When the cell or
+   "henri", "VanVlaenderen" stay as written); only the ORDER is normalised.
+   **An inverted filing keeps the clerk's letters in `surname` as well** (Michael,
+   15 Nov 2026; issues log 108). Where an index or table files the particle after
+   the name ("Jossine Vlaenderen van", "Francoise Vlaender van"), `name_as_written`
+   is "Jossine Vlaenderen van", `surname` is "Vlaenderen van" ("Vlaender van"),
+   `canonical_surname` is "Van Vlaenderen" and `name_provenance` is `written`. A
+   bracketed filing works the same way: "Pierre François Vlaenderen (Van)" has
+   `surname` "Vlaenderen (Van)". Never move the particle to the front of `surname`
+   or of `name_as_written`: the database checks that `surname` occurs letter for
+   letter in `name_as_written`, and `apply_full_record` refused proposals 688 to
+   690 for exactly that.
+   The field holds what the source writes for this person, no more. When the cell or
    the act gives this person only a given name (a birth act that names the child
    "Henricus"), `name_as_written` is that given name alone and `surname` carries the
    relative's surname; say in the participant's `notes` where it came from (it is
