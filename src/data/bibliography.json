@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-13",
+  "lastUpdated": "2026-12-10",
   "sections": {
     "primarySources": {
       "label": "I. Primary Sources and Finding Aids",
@@ -942,7 +942,7 @@
               "year": "2013",
               "title": "Increasing phylogenetic resolution still informative for Y chromosomal studies on West-European populations",
               "publisher": "Forensic Science International: Genetics, 9, 179–185. doi:10.1016/j.fsigen.2013.04.002.",
-              "note": "The Flanders-specific study underlying the KU Leuven Y-chromosomal reference database for the Low Countries. More than 1000 Flemish Y chromosomes were genotyped at the finest resolution of the then-current AMY-tree, establishing the regional sub-haplogroup frequency profile that later studies (including Larmuseau 2014) compare against. The most directly relevant reference for situating R-U106 / R-FT1573 results from Pieter van Vlaanderen's Big Y-700 testing within the Flemish population frame. (Epub 2013-05-14; print citation 2014 but DOI and epub year are 2013.)",
+              "note": "The Flanders-specific study underlying the KU Leuven Y-chromosomal reference database for the Low Countries. More than 1000 Flemish Y chromosomes were genotyped at the finest resolution of the then-current AMY-tree, establishing the regional sub-haplogroup frequency profile that later studies (including Larmuseau 2014) compare against. The most directly relevant reference for situating the project's Big Y-700 result on R-FT1573 (under R-U152 > R-L2) within the Flemish population frame. (Epub 2013-05-14; print citation 2014 but DOI and epub year are 2013.)",
               "url": "https://doi.org/10.1016/j.fsigen.2013.04.002",
               "urlLabel": "DOI link",
               "status": "consulted"
@@ -1119,7 +1119,7 @@
               "year": "2020",
               "title": "Stamreeks van Vlaanderen — De Zeeuwse Tak-2, ~1500 tot 2020",
               "publisher": "Privately compiled family register. Author resident in Schoorl, The Netherlands.",
-              "note": "A private, collaborator-compiled register of the 'Zeeuwse Tak' (Zeeland branch) of the Van Vlaenderen family from approximately 1500 through 2020, prepared by Pieter Antheunisz van Vlaanderen in Schoorl. The register documents the Zeeland line descending from Laureys Arentsz van Vlaenderen, schoolmaster at Ritthem (attested 1588, d. late 1601), whose signature appears on the cover alongside the compiler's own. This compilation is the documentary basis for the ongoing Big Y-700 testing collaboration between Pieter and this project: the reconstructed Zeeland lineage serves as the reference pedigree against which Y-chromosomal results can be interpreted. Cited here to declare the provenance of the DNA collaboration transparently; as a privately-compiled family register, it is treated as a collaborator-provided secondary source rather than a peer-reviewed scholarly publication.",
+              "note": "A private, collaborator-compiled register of the 'Zeeuwse Tak' (Zeeland branch) of the Van Vlaenderen family from approximately 1500 through 2020, prepared by Pieter Antheunisz van Vlaanderen in Schoorl. The register documents the Zeeland line descending from Laureys Arentsz van Vlaenderen, schoolmaster at Ritthem (attested 1588, d. late 1601), whose signature appears on the cover alongside the compiler's own. This compilation would serve as the reference pedigree for interpreting a Y-DNA test from the Zeeland line, should one be taken. Cited here to declare its provenance transparently; as a privately-compiled family register, it is treated as a collaborator-provided secondary source rather than a peer-reviewed scholarly publication.",
               "status": "consulted"
             }
           ]
