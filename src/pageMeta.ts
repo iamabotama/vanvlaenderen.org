@@ -78,7 +78,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   '/dna': {
     title: 'DNA Evidence — Y-DNA Research | vanvlaenderen.org',
-    description: 'Y-DNA haplogroup research for the Van Vlaenderen patrilineal line. Big Y-700 results, R-FT1573 singleton branch, and the case for a single common ancestor.',
+    description: 'Y-DNA haplogroup research for the Van Vlaenderen patrilineal line. Big Y-700 results, the R-FT1573 branch, and the case for a single common ancestor.',
     canonical: 'https://vanvlaenderen.org/dna/',
     ogTitle: 'DNA Evidence — Van Vlaenderen Y-DNA Research',
     ogDescription: 'Y-DNA analysis placing the Van Vlaenderen line in haplogroup R-FT1573. Big Y-700 results and single-ancestor hypothesis.',
