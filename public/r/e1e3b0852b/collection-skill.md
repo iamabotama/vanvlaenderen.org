@@ -1,4 +1,4 @@
-> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-11-28 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:802d3481bce76a7a`
+> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-23 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:ff4cd330ae0f5fd7`
 
 ---
 name: vanvlaenderen-record-collection
@@ -17,7 +17,7 @@ description: >
   curator review. Do NOT use for the findings or source-note layers; this is the
   structured vital-records layer only.
 ---
-<!-- skill-revision: 2026-11-28.4759ad97 -->
+<!-- skill-revision: 2026-12-18.0ed9ff64 -->
 
 <!-- Revised 2026-11-28 (lane 4 item 6 part 3; Michael's go 28 Nov 13:54 PT, "A to both"): rail 17 and "Reading an index"
 section 4 state the inverted filing: `surname` keeps the clerk's letters ("Vlaenderen van"), `canonical_surname` carries
@@ -713,6 +713,12 @@ leaves such a surname as filed apart from its case.
    index disagreement under rail 15. Same principle as 12a: the event date is the day of the act.
    A burial entry that gives "obiit" and deferred exequies, with no burial day written, is dated by the
    death day (Michael's ruling D1 of 18 Nov 2026).
+   **This rail is self-executing (Michael, 17 Dec 2026; issues log 361).** A thread that finds a stored
+   date carrying the birth day instead of the baptism day corrects it in its own batch and raises a
+   `digit_vs_index` flag; it does NOT queue the act for a separate approval. Unit Q8-R01 corrected nine
+   of forty dates on this rail in one unit, and the compilers and indexes of the Meetjesland parishes
+   copy the birth day often enough (12 of the 15 acts that gave both days) that per-act approval would
+   stall every read thread. Approval is still wanted where the act is ambiguous about which day is which.
 13. A participant is never blank. If a name cannot be supplied, say which kind of
    nothing it is:
    - `"name_as_written": "[illegible]"` — the name IS in the act, but unreadable.
@@ -920,7 +926,18 @@ leaves such a surname as filed apart from its case.
    bookpart matches the vid, the current `searched` and the `via`. A register with `via: index` is re-derived from its
    index by the events trigger (`trg_coverage_recompute`) and a manual value is reverted, so a register that must stay open
    against an index is set `via: page-by-page`. Do not walk a register an index covers (ruling 7): read the index, write
-   the index clear. Michael gets the dry-run line and the `--go` line (`node "Workflow/coverage-update.mjs" "<file>"`, then
+   the index clear.
+   **Before scheduling ANY page-by-page walk, read the object's IIIF manifest and look at its `structures` array**
+   (Michael, 17 Dec 2026). AGATHA names every bookpart inside an object, and an index is labelled as one
+   ("Alphabetical index of baptism and birth certificates ..."). One object can bundle a register AND its index:
+   Bassevelde object 514_1075_000_01470_000 holds bookpart 53619 (the baptism index 1629-1790), 53620 (marriages
+   1765-1780) and 53621 (personal notes 1860). The manifest is at
+   `https://agatha.arch.be/data/json/<a0>/<a0>_<a1>_<a2>/<object>/<object>.json`, it names each bookpart with its id
+   and canvas count, and it costs one fetch and no renders, so run it and record the result before every walk. A walk
+   is justified only once the manifest shows no index bookpart. This replaces rendering the first and last leaves to
+   guess. Run 18 Dec 2026 on Adegem 01336, the four Aalst institutional death registers (objects 512_9000_000_00202_000,
+   _00203_000, _00205_000, _00206_000), Bassevelde 01458, Oostwinkel 02179 and Ronsele 02200: none holds an index
+   bookpart, so those walks stand. Michael gets the dry-run line and the `--go` line (`node "Workflow/coverage-update.mjs" "<file>"`, then
    with `--go`) with expected counts, in chat and in the close-out. The stored `research_coverage.status` column is retired:
    read the live rollup `v_coverage_status`, never the stored column. The next thread's first step is a SELECT read-back.
 24. Every record carries a citation a third party can follow to an outside institution (Michael, 21 Nov 2026; issues log
