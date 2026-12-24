@@ -1,4 +1,4 @@
-> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-23 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:ff4cd330ae0f5fd7`
+> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-24 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:83da814b3e96a577`
 
 ---
 name: vanvlaenderen-record-collection
@@ -17,7 +17,9 @@ description: >
   curator review. Do NOT use for the findings or source-note layers; this is the
   structured vital-records layer only.
 ---
-<!-- skill-revision: 2026-12-18.0ed9ff64 -->
+<!-- skill-revision: 2026-12-23.2554fcc1 -->
+
+<!-- Revised 2026-12-23 (Michael's ruling, 23 Dec 2026): rail 12b gains the one-type sentence (parish death and burial entries are all typed `burial`; `death` only for non-register sources). -->
 
 <!-- Revised 2026-11-28 (lane 4 item 6 part 3; Michael's go 28 Nov 13:54 PT, "A to both"): rail 17 and "Reading an index"
 section 4 state the inverted filing: `surname` keeps the clerk's letters ("Vlaenderen van"), `canonical_surname` carries
@@ -719,6 +721,13 @@ leaves such a surname as filed apart from its case.
    of forty dates on this rail in one unit, and the compilers and indexes of the Meetjesland parishes
    copy the birth day often enough (12 of the 15 acts that gave both days) that per-act approval would
    stall every read thread. Approval is still wanted where the act is ambiguous about which day is which.
+   **One type for parish deaths and burials (Michael, 23 Dec 2026).** Every entry in a parish death or
+   burial register is typed `burial`, never `death`, whether it says "obiit", "sepultus" or both. Date it
+   by the burial day when one is written, otherwise by the death day. When both are given, the death day
+   goes in the summary and the deceased's notes. A lead from an index or compiler's list is also typed
+   `burial`; its date may be the death day, so check it when the act is read. Use `death` only for sources
+   that are not registers, such as tombs, obituaries, mourning cards, court records and family histories.
+   Civil death acts stay `civil_death`.
 13. A participant is never blank. If a name cannot be supplied, say which kind of
    nothing it is:
    - `"name_as_written": "[illegible]"` — the name IS in the act, but unreadable.
