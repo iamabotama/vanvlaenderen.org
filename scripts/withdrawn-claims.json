@@ -60,6 +60,12 @@
       "pattern": "among victor's .{0,2}brothers|among the .{0,2}brothers.{0,3} in the 1420|one of victor's brothers in attendance|onder victors aanwezige .{0,2}broers|onder de .{0,2}broers.{0,3} in het huwelijkscontract",
       "why": "The 1420 contract calls Jan of Praet kinsman and friend of both sides, not Victor's brother (issues log 408).",
       "since": "2026-12-23"
+    },
+    {
+      "id": "W11",
+      "pattern": "(dead by|d\\. before|died before|before) (the )?30 nov(ember)? 1543|account (year |of )?1543-44",
+      "why": "The first Honnelede account (RAB TBO 184 nr 21300) runs from St Andrew 1544; Joos was dead by 30 November 1544 (issues log 410).",
+      "since": "2026-12-24"
     }
   ]
 }
