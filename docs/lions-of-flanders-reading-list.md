@@ -85,11 +85,9 @@ The Foundation for Medieval Genealogy's encyclopaedia of territories and noble f
 Published in Bruges in 1643, this is the 17th-century primary source compilation that underlies most of the FMG MedLands charter citations used in this project. The original is available on Internet Archive. Pars secunda, pp. 285–287 is the specific locus for the Victor van Vlaenderen charter evidence.
 - Free download: https://archive.org/details/bub_gb_CNSBZDBvNV4C
 
-**Nieus, Jean-François** (2021). "Aristocratic seal ownership in twelfth-century Flanders: A world in between." Preprint. Academia.edu. University of Namur. Forthcoming in peer-reviewed publication.
-Sigillographic study of noble seal usage in the County of Flanders, 1071–1200. Establishes that territorial designations in the elite Flemish milieu functioned as political and dynastic language, not mere geographic labels. Key findings: Philip of Alsace places the Flemish lion on the comital seal from 1163 (imitatio comitis); Michael II of Harnes (castellan of Cassel, constable of Flanders) confirmed as Dover Recognitio sealer (fn. 89; appendix p. 28); Baldwin II lord of Praat and Watervliet confirmed c.1190–1200. Provides contextual depth for the Van Vlaenderen surname hypothesis. Full text on file with project.
-- Scope: 1071–1200 only. Does not directly address 14th–15th century Van Vlaenderen lines — argument is contextual scaffolding, not direct evidential continuity.
-- Key pages: pp. 7–8, 17 n.89, 23–26, 28 (appendix)
-- **Status:** ✅ Read April 2026. Integrated into website (About page, Lineage page, Nieus Seals article at /research/nieus-seals, Drincham dossier)
+**Nieus, Jean-François** (2021, preprint). "Aristocratic seal ownership in twelfth-century Flanders: A world in between." In press. University of Namur. academia.edu/47582100
+A study of when Flemish noble families first owned seals, about 1100 to 1200. Used here only for background: the Flemish lion appears on a seal made for Philip of Alsace around 1163; Michael II of Harnes, castellan of Cassel, was among the Flemish nobles who sealed at Dover in 1163; and a charter with a sealing clause of Baldwin II, lord of Praat and Watervliet, dates from 1190 to 1200. The paper does not discuss surnames, and its survey ends in 1200.
+- **Status:** Read. The site article and the passages that relied on this paper were withdrawn in December 2026, because they credited it with claims it does not make.
 
 ---
 

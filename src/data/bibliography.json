@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-23",
   "sections": {
     "primarySources": {
       "label": "I. Primary Sources and Finding Aids",
@@ -1018,17 +1018,17 @@
           "heading": "E. Heraldry and Sigillography",
           "entries": [
             {
-              "id": "nieus-2021",
+              "id": "nieus-preprint",
               "source_type": "heraldic_study",
               "type": "Belgian Historiography",
               "author": "Nieus, Jean-François",
               "year": "2021",
               "title": "Aristocratic seal ownership in twelfth-century Flanders: A world in between",
-              "publisher": "Preprint. Academia.edu, 2021. University of Namur. Forthcoming in peer-reviewed publication.",
-              "note": "A sigillographic study of noble seal usage in the County of Flanders, 1071–1200. Establishes that territorial designations in the elite Flemish milieu functioned as political and dynastic language, not mere geographic labels. Documents Philip of Alsace placing the Flemish lion on the comital seal from 1163; confirms Michael II of Harnes (castellan of Cassel, constable of Flanders) as a Dover Recognitio sealer; and confirms the Praet lordship as an established noble entity from at least c.1190–1200. Provides contextual depth for the Van Vlaenderen surname hypothesis.",
-              "url": "https://www.academia.edu",
+              "publisher": "Preprint, 2021. In press in A. Stieldorf and M. Späth (eds), Das Siegel als Medium der Kommunikation und des Transfers im europäischen Mittelalter (Bonn conference, 2019).",
+              "note": "A study of when Flemish noble families first owned seals, about 1100 to 1200. Used here only for background: the Flemish lion appears on a seal made for Philip of Alsace around 1163; Michael II of Harnes, castellan of Cassel, was among the Flemish nobles who sealed at Dover in 1163; and a charter with a sealing clause of Baldwin II, lord of Praat and Watervliet, dates from 1190 to 1200. The paper does not discuss surnames, and its survey ends in 1200.",
+              "url": "https://www.academia.edu/47582100",
               "urlLabel": "Academia.edu (preprint)",
-              "availability": "Full text on file with project. Note: this is a preprint; cite as forthcoming.",
+              "availability": "Copy on file with the project.",
               "status": "consulted"
             }
           ]

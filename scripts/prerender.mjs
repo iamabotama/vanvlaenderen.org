@@ -47,10 +47,15 @@ const ROUTES = [
   '/docs',
   '/name/surname-origins',
   '/name/bearers',
-  '/research/nieus-seals',
   '/research/drincham-dossier',
   '/license',
 ]
+
+// Withdrawn pages: old address → where visitors are sent. GitHub Pages has no
+// server redirects, so each gets a small HTML page that forwards. Not in the sitemap.
+const REDIRECTS = {
+  '/research/nieus-seals': '/research/',
+}
 
 // ── Head tag builder ───────────────────────────────────────────────────────
 
@@ -199,8 +204,31 @@ async function prerender() {
 
   console.log(`\n✅  Prerendered ${ok}/${ROUTES.length} routes.`)
   copyBibliographyJson()
+  writeRedirects()
   writeSitemap(PAGE_META)
   writeRobots()
+}
+
+// ── Redirects for withdrawn pages ──────────────────────────────────────────
+
+function writeRedirects() {
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const outDir = path.join(distDir, from.slice(1))
+    fs.mkdirSync(outDir, { recursive: true })
+    fs.writeFileSync(path.join(outDir, 'index.html'), `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page withdrawn | vanvlaenderen.org</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://vanvlaenderen.org${to}" />
+    <meta http-equiv="refresh" content="0; url=${to}" />
+  </head>
+  <body><p>This article has been withdrawn. <a href="${to}">Go to the research overview</a>.</p></body>
+</html>
+`)
+    console.log(`  ↪  ${from} → ${to}`)
+  }
 }
 
 // ── Machine-readable bibliography endpoint ─────────────────────────────────
@@ -245,7 +273,6 @@ function writeSitemap(PAGE_META) {
     '/research/methodology':           { priority: '0.8', changefreq: 'monthly' },
     '/name/surname-origins':           { priority: '0.9', changefreq: 'monthly' },
     '/name/bearers':                   { priority: '0.8', changefreq: 'monthly' },
-    '/research/nieus-seals':           { priority: '0.8', changefreq: 'monthly' },
     '/research/drincham-dossier':      { priority: '0.9', changefreq: 'monthly' },
     '/license':                        { priority: '0.3', changefreq: 'yearly'  },
   }

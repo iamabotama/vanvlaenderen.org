@@ -349,18 +349,6 @@ export default function ResearchPage() {
                 {t('research.article_four_functions_link')}
               </span>
             </Link>
-            <Link
-              to="/research/nieus-seals"
-              className={researchStyles.branchCard}
-              style={{ borderTop: '3px solid rgba(232,184,48,0.45)' }}
-              aria-label={t('research.article_nieus_title')}
-            >
-              <h3>{t('research.article_nieus_title')}</h3>
-              <p>{t('research.article_nieus_desc')}</p>
-              <span className={researchStyles.branchLink} aria-hidden="true">
-                {t('research.article_nieus_link')}
-              </span>
-            </Link>
           </div>
         </section>
 
@@ -387,19 +375,10 @@ export default function ResearchPage() {
               </Link>
             </p>
             <p>
-              {t('research.notes_source_4_label')} {t('research.notes_source_4_text')}{' '}
-              <Link
-                to="/research/nieus-seals"
-                style={{ color: 'var(--gold)', textDecoration: 'underline', fontSize: 'inherit' }}
-              >
-                {t('research.notes_source_4_linktext')}
-              </Link>
+              {t('research.notes_source_4_label')} <span dangerouslySetInnerHTML={{ __html: t('research.notes_source_4_text') }} />
             </p>
             <p>
               {t('research.notes_source_5_label')} <span dangerouslySetInnerHTML={{ __html: t('research.notes_source_5_text') }} />
-            </p>
-            <p>
-              {t('research.notes_source_6_label')} <span dangerouslySetInnerHTML={{ __html: t('research.notes_source_6_text') }} />
             </p>
           </div>
         </section>
