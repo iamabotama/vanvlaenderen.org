@@ -110,7 +110,7 @@ export default function SurnameOriginsPage() {
     { name: 'Adam van Vlaenderen', dates: '1427–1447 N.S.', base: 'tier2_r1' },
     { name: 'Janne van Vlaenderen', dates: '1427–1442 N.S.', base: 'tier2_r2' },
     { name: 'Lodewijc van Vlaenderen', dates: '1427–1482', base: 'tier2_r3' },
-    { name: 'Jan van Vlaenderen', dates: '1431–1442', base: 'tier2_r4' },
+    { name: 'Jan van Vlaenderen', dates: '1420–1455', base: 'tier2_r4' },
     { name: 'Jan van Vlaenderen', dates: 'c. 1400–c. 1430', base: 'tier2_r5' },
     { name: 'Lodewijc van Vlaenderen Heer van Praet', dates: 'c. 1440–1488', base: 'tier2_r6' },
   ];

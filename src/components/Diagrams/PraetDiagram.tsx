@@ -148,7 +148,7 @@ const diagram: DiagramDef = {
         dates: 'last recorded 1455',
         tag: 'LORD OF PRAET',
         body: "Son of Louis Friese and Marie van Ghistelle. Lord of Praet and Woestine by 1420; still a squire in August 1424. Named at the battle of Brouwershaven (13 January 1426) in Philip the Good's Holland-Zeeland campaign, alongside Jan van Egmond — 'Jan van Vlaendren, de heere Van Praet' in the Kronyk van Jan van Dixmude; independently 'Jan van Vlaenderen, die heere van Praet ende van der Woestijne' in Despars. Issued own charter as Lord of Praet 10 Sep 1439. Married Johanna van Reygersvliet. Five documented children named individually in the Gen 4 row below.",
-        src: 'Vredius (1643) p. 277 (Collecta Damhouderii fol. 276 T); Espinoy (1631), Livre 2, Ch. XXXI, p. 68; Gailliard T. I p. 257; de Smet, Recueil des chroniques de Flandre, T. III p. 39 (Kronyk van Jan van Dixmude); Despars, Cronijcke Vol. III pp. 298–299',
+        src: 'Vredius (1643) p. 277 (Collecta Damhouderii fol. 276 T); Espinoy (1631), Livre 2, Ch. XXXI, p. 68; Gailliard T. I p. 257; de Smet, Recueil des chroniques de Flandre, T. III p. 39 (Kronyk van Jan van Dixmude); Despars, Cronijcke Vol. III pp. 298–299; Buylaert (2011) pp. 742–743',
         color: '#4ade80',
         ev: 'direct',
         w: 172,
