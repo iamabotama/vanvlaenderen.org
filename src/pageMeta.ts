@@ -142,7 +142,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   '/research/praet-dossier': {
     title: 'The Praet Line — Archival Dossier | vanvlaenderen.org',
-    description: 'Archival dossier for the Praet line: Louis Friese van Vlaenderen through Lodewijk IV (Louis of Praet, Knight of the Golden Fleece, d. 1555/1558) and the post-1545 collateral continuation to the 1591 terminus. Sources, evidence levels, and open research questions.',
+    description: 'Archival dossier for the Praet line: Louis Friese van Vlaenderen through Lodewijk IV (Louis of Praet, Knight of the Golden Fleece, d. 1555) and the post-1545 collateral continuation to the 1591 terminus. Sources, evidence levels, and open research questions.',
     canonical: 'https://vanvlaenderen.org/research/praet-dossier/',
     ogTitle: 'The Praet Line — Archival Dossier',
     ogDescription: 'From Louis Friese van Vlaenderen to Lodewijk IV, Knight of the Golden Fleece. Primary and secondary sources for the Praet bastard line.',

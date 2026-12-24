@@ -19,8 +19,7 @@ const notes = [
       <>
         Rijksarchief Brugge, Brugse Vrije, TBO 184, nrs. 21300&ndash;21302 (1545&ndash;49). The
         Honnelede wardship file: Joos van Vlaenderen's minor sons Jacob and Philips as wards;
-        the 1547&ndash;48 entry <em>&lsquo;nopende Phelipe van Vlaendren &hellip; In Lande van
-        Hollandt ende Zeelandt&rsquo;</em> at nr. 21300, Rekening B, fol. 16r. Consulted April 2026.
+        the entry on letters sent about Philips to the lord of Praet is at nr. 21300, fol. 16r. Consulted April 2026.
         Reference: case 2026/0451.{' '}<Link to="/research/bibliography#rab-tbo184-1547" className={researchStyles.refLink}>Bibliography entry →</Link>
       </>
     ),
@@ -50,17 +49,6 @@ const notes = [
   },
   {
     n: 4,
-    short: 'Lauwens, Verhalen uit de genealogie Van Praet (2021).',
-    full: (
-      <>
-        Lauwens, Patrik. <em>Verhalen uit de genealogie Van Praet.</em> 2021. The senior line's
-        Mijnsheerenland van Moerkerken / Hof van Holland litigation context for Philips's maternal
-        van Moerckercke standing.{' '}<Link to="/research/bibliography#lauwens-2010" className={researchStyles.refLink}>Bibliography entry →</Link>
-      </>
-    ),
-  },
-  {
-    n: 5,
     short: "Valkeneers & Soen, 'Praet, Bronkhorst en Boetzelaer…' (2014), pp. 265–284.",
     full: (
       <>
@@ -72,7 +60,7 @@ const notes = [
     ),
   },
   {
-    n: 6,
+    n: 5,
     short: 'FMG, MedLands: Flanders, Hainaut (v5.0, 2025) — the tertiary pointer that carries the De Raadt citation.',
     full: (
       <>
@@ -86,7 +74,7 @@ const notes = [
     ),
   },
   {
-    n: 7,
+    n: 6,
     short: 'Buylaert, Repertorium van de Vlaamse adel (ca. 1350–1500) (Gent, 2011), p. 747.',
     full: (
       <>
@@ -97,7 +85,7 @@ const notes = [
     ),
   },
   {
-    n: 8,
+    n: 7,
     short: 'Debrabandere, Woordenboek van de familienamen in België en Noord-Frankrijk (WFB2, 2003), via CBG Familienamenbank.',
     full: (
       <>
@@ -110,7 +98,7 @@ const notes = [
     ),
   },
   {
-    n: 9,
+    n: 8,
     short: 'Debrabandere, Woordenboek van de familienamen in Zeeland (WFZ, 2009) — searched in full; no hereditary bearers.',
     full: (
       <>
@@ -123,7 +111,7 @@ const notes = [
     ),
   },
   {
-    n: 10,
+    n: 9,
     short: 'Gysseling & Debrabandere, Persoonsnamen in de Vier Ambachten, 14e–15e eeuw, KCTD 71 (1999), pp. 491–588 — not yet read.',
     full: (
       <>
@@ -137,7 +125,7 @@ const notes = [
     ),
   },
   {
-    n: 11,
+    n: 10,
     short: 'Limburg-Stirum, Cartulaire de Louis de Male (Bruges, 1898–1901) — not yet consulted.',
     full: (
       <>
@@ -293,7 +281,7 @@ export default function GapDossierPage() {
           </p>
           <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--text-muted)' }}>
             <strong>Archival note:</strong> known to the project through De Raadt, <em>Sceaux armori&eacute;s
-            des Pays-Bas</em>, vol. I (1897), p. 456, as cited in C. Cawley, &lsquo;Medieval Lands&rsquo; (FMG).<Cite n={6} text={CITES[6]} />
+            des Pays-Bas</em>, vol. I (1897), p. 456, as cited in C. Cawley, &lsquo;Medieval Lands&rsquo; (FMG).<Cite n={5} text={CITES[5]} />
             Neither the De Raadt volume nor the underlying archive has yet been directly consulted.
           </p>
         </section>
@@ -313,16 +301,15 @@ export default function GapDossierPage() {
             the <strong>Praet line's cadet branch</strong>. Serrure names Joos's children Jacob,
             Philips, and Philippote;<Cite n={3} text={CITES[3]} repeat /> the Gruuthuse marriage anchors Joos as a son of Lodewijk II; and the
             ward Jacob is the same Jacob van Vlaanderen who received Praet and Woestijne at Aalter by act
-            of 25 September 1550.<Cite n={2} text={CITES[2]} repeat /> The identification is Strongly Corroborated.<Cite n={7} text={CITES[7]} />
+            of 25 September 1550.<Cite n={2} text={CITES[2]} repeat /> The identification is Strongly Corroborated.<Cite n={6} text={CITES[6]} />
             These records therefore belong to the gap's <em>upper</em> (comital) anchor, not its lower
             (commoner) one.
           </p>
           <p>
-            The file also preserves the single most consequential gap-period datapoint for the cadet
-            question: a 1547&ndash;48 entry concerning the younger ward, <em>&lsquo;nopende Phelipe van
-            Vlaendren &hellip; In Lande van Hollandt ende Zeelandt&rsquo;</em> &mdash; a legal matter in
-            Holland-Zeeland concerning Philips (RAB TBO 184 nr. 21300, Rekening B, fol. 16r).<Cite n={1} text={CITES[1]} repeat /> Philips is
-            last attested there, around 1547&ndash;48; see the cadet-frontier section below.
+            The file also shows the guardians sending a messenger with letters about Philips to the lord
+            of Praet, who was then in Holland and Zeeland (RAB TBO 184 nr. 21300, fol. 16r).<Cite n={1} text={CITES[1]} repeat /> An
+            earlier version of this page read this as a legal matter of Philips in Holland; the act does
+            not say that.
           </p>
           <p style={{ fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--text-muted)' }}>
             <strong>Archival signature:</strong> Rijksarchief Brugge, Brugse Vrije, TBO 184, nrs. 21300&ndash;21302.
@@ -357,37 +344,16 @@ export default function GapDossierPage() {
             (Lodewijk V was a Calvinist who died abroad). A title leaving a surname under that confluence
             carries no information about whether agnatic cadets survived elsewhere &mdash; a poorer,
             untitled, possibly Protestant cadet would have had neither the standing nor the confessional
-            eligibility to claim a Flemish Catholic fief in 1591.<Cite n={2} text={CITES[2]} repeat /><Cite n={5} text={CITES[5]} />
+            eligibility to claim a Flemish Catholic fief in 1591.<Cite n={2} text={CITES[2]} repeat /><Cite n={4} text={CITES[4]} />
           </p>
           <p>
             <strong>The named frontier.</strong> The title-focused sources follow only the title-holder
             and are silent &mdash; not negative &mdash; on the non-inheriting cadets. Three stand
             untraced: (1) <strong>Philips van Vlaenderen</strong>, Joos's younger son, a ward of the
-            Honnelede file, last attested around 1547&ndash;48 in a legal matter <em>'In Lande van
-            Hollandt ende Zeelandt'</em> (RAB TBO 184 nr. 21300, Rekening B, fol. 16r)<Cite n={1} text={CITES[1]} repeat /> &mdash; plausibly
-            connected, through his maternal van Moerckercke line, to the Mijnsheerenland van Moerkerken
-            interests the senior line litigated before the Hof van Holland<Cite n={4} text={CITES[4]} />; (2) the
+            Honnelede file until 1548;<Cite n={1} text={CITES[1]} repeat /> (2) the
             <strong> three unnamed children of Lodewijk II</strong> &mdash; Verhoustraete records six
             children but names only three;<Cite n={2} text={CITES[2]} repeat /> and (3) the issue of Joos's daughter{' '}
             <strong>Philippote</strong> (female-line, so not surname-bearing, noted for completeness).
-            Philips is the prime untraced-cadet lead.
-          </p>
-          <p>
-            <strong>A Protestant northern emigration of the Philips cadet</strong>{' '}
-            <span className={`${researchStyles.evidenceLevel} ${researchStyles.levelHypothesis}`}>Hypothesis</span>.
-            The mechanism that would produce a surviving, untitled, record-elusive agnatic cadet: after
-            the Habsburg-Catholic reconquest of Flanders, the family's Protestants were banished,
-            confiscated, or exiled, and Philips already had a documented legal foothold in
-            Holland-Zeeland. A Protestant Philips &mdash; or his children &mdash; would have been far more
-            likely to relocate to the Dutch Republic, where he would be invisible to the Flemish
-            title-record but traceable in Dutch records. This is offered strictly as a hypothesis to
-            test, and the documented negatives must be stated honestly: the Nationaal Archief
-            finding-aids, checked in June 2026, contain <em>no</em> Philips and <em>no</em> van
-            Vlaenderen in the Hof van Holland inventory beyond a single 1589 item concerning Petronella
-            van Praet, and none in the Mijnsheerenland heerlijkheid records; and the post-1585 Zeeland
-            'van Vlaenderen' cluster is the expected naming signature of the Flemish refugee wave, not a
-            Philips signal. The decisive tests are archival: the Hof van Holland litigation series and
-            the Mijnsheerenland succession register, neither name-indexed online.
           </p>
           <p style={{ background: 'rgba(212, 168, 48, 0.06)', border: '1px solid rgba(212, 168, 48, 0.2)', borderRadius: '4px', padding: '1rem' }}>
             <strong>The load-bearing caveat.</strong> Any surviving Philips line would be a{' '}
@@ -409,14 +375,14 @@ export default function GapDossierPage() {
           <p>
             Searched in full. One attestation in Zeeland (Aardenburg, 1309&ndash;10) refers to Count Robert
             de Béthune himself &mdash; Bucket 2 titular usage, not a surname bearer. No hereditary
-            van Vlaenderen cluster in Zeeland. Strengthens East Flanders as the surname's geographic core.<Cite n={9} text={CITES[9]} />
+            van Vlaenderen cluster in Zeeland. Strengthens East Flanders as the surname's geographic core.<Cite n={8} text={CITES[8]} />
           </p>
 
           <h3 style={{ color: 'var(--gold)', fontSize: '1rem', marginBottom: '0.5rem', marginTop: '1.5rem' }}>Debrabandere, <em>Woordenboek van de familienamen in België en Noord-Frankrijk</em> (WFB2), 2003</h3>
           <p>
             Van Vlaenderen entry read via CBG Familienamenbank. Pure place-name classification; three
             attestations (1280, 1376, 1426), all pre-cluster, none in the Meetjesland. Entry uncorrected
-            in 2010 and 2019 corrigenda. Does not engage with the East Flanders parish-record concentration.<Cite n={8} text={CITES[8]} />
+            in 2010 and 2019 corrigenda. Does not engage with the East Flanders parish-record concentration.<Cite n={7} text={CITES[7]} />
           </p>
 
           <h3 style={{ color: 'var(--gold)', fontSize: '1rem', marginBottom: '0.5rem', marginTop: '1.5rem' }}>AGATHA portal &mdash; Staten van Goed searches, March 2026</h3>
@@ -449,7 +415,7 @@ export default function GapDossierPage() {
             Personal names in Boekhoute, Assenede, Axel, and Hulst &mdash; the heart of the research zone &mdash;
             in the 14th and 15th centuries. Free via the KCTD portal at{' '}
             <a href="https://openjournals.ugent.be/hctd" target="_blank" rel="noopener noreferrer" className={researchStyles.refLink}>openjournals.ugent.be/hctd</a>.
-            The single highest-priority unread source.<Cite n={10} text={CITES[10]} />
+            The single highest-priority unread source.<Cite n={9} text={CITES[9]} />
           </p>
 
           <h3 style={{ color: 'var(--gold)', fontSize: '1rem', marginBottom: '0.5rem', marginTop: '1.5rem' }}>
@@ -458,11 +424,8 @@ export default function GapDossierPage() {
           <p>
             The titled continuation of Joos's branch is now traced to its 1591 terminus,<Cite n={2} text={CITES[2]} repeat />
             so the live target is the untitled cadets the title-record never follows: Philips van Vlaenderen
-            (last attested 1547&ndash;48, with the Holland-Zeeland legal matter of RAB TBO 184 nr. 21300,
-            Rekening B, fol. 16r),<Cite n={1} text={CITES[1]} repeat /> the three unnamed children of Lodewijk II, and Philippote's issue.
-            For Philips, the decisive series are the Hof van Holland litigation records and the
-            Mijnsheerenland van Moerkerken succession register (neither name-indexed online); for the
-            Flemish cadets, parish, estate, and leenhof records 1545&ndash;1620, whether under{' '}
+            (a ward until 1548),<Cite n={1} text={CITES[1]} repeat /> the three unnamed children of Lodewijk II, and Philippote's issue.
+            The series to search are parish, estate, and leenhof records 1545&ndash;1620, whether under{' '}
             <em>van Vlaenderen</em>, <em>de Flandre</em>, or a variant form. See the cadet-frontier
             section above for the scope caveat.
           </p>
@@ -502,7 +465,7 @@ export default function GapDossierPage() {
             Primary cartulary for Louis II de Male's reign with an alphabetical personal names index.
             Explicitly cited in the WFB2 apparatus. Held at{' '}
             <a href="http://lib.ugent.be/catalog/rug01:002005149" target="_blank" rel="noopener noreferrer" className={researchStyles.refLink}>Ghent University Library</a>.
-            Most direct route to additional 14th-century charter evidence for either comital line.<Cite n={11} text={CITES[11]} />
+            Most direct route to additional 14th-century charter evidence for either comital line.<Cite n={10} text={CITES[10]} />
           </p>
         </section>
 
@@ -555,7 +518,7 @@ export default function GapDossierPage() {
             reframed by the June 2026 Verhoustraete reading. Aalter is an attested Praet residence
             for the period 1516&ndash;1590, eliminating the previous &ldquo;Brabant-only&rdquo;
             framing of the Praet line. The post-1545 generation is now resolved: Jacob is Joos's son
-            and inherited in 1550; his son Lodewijk V died sonless in 1591.<Cite n={2} text={CITES[2]} repeat /><Cite n={5} text={CITES[5]} repeat /> The open territory is the non-inheriting cadets &mdash; and
+            and inherited in 1550; his son Lodewijk V died sonless in 1591.<Cite n={2} text={CITES[2]} repeat /><Cite n={4} text={CITES[4]} repeat /> The open territory is the non-inheriting cadets &mdash; and
             the load-bearing caveat from the cadet-frontier section applies: a surviving Philips line
             would be a separate comital-agnatic survival, not automatically the Meetjesland line. Note:
             in late medieval and early modern records, the alternation between <em>de Flandre</em>
