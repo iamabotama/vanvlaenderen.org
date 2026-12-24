@@ -1,4 +1,4 @@
-> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-24 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:83da814b3e96a577`
+> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-24 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:fd7f698c86543b7c`
 
 ---
 name: vanvlaenderen-record-collection
@@ -17,7 +17,10 @@ description: >
   curator review. Do NOT use for the findings or source-note layers; this is the
   structured vital-records layer only.
 ---
-<!-- skill-revision: 2026-12-23.2554fcc1 -->
+<!-- skill-revision: 2026-12-23.854ab482 -->
+
+<!-- Revised 2026-12-23, evening (Michael, 23 Dec 2026 20:13 PT): rail 12b gains the three-types sentence (every register AGATHA files as parish or
+convent gives baptism, marriage or burial, a necrology included; `death` stays for sources outside the registers). -->
 
 <!-- Revised 2026-12-23 (Michael's ruling, 23 Dec 2026): rail 12b gains the one-type sentence (parish death and burial entries are all typed `burial`; `death` only for non-register sources). -->
 
@@ -725,7 +728,10 @@ leaves such a surname as filed apart from its case.
    burial register is typed `burial`, never `death`, whether it says "obiit", "sepultus" or both. Date it
    by the burial day when one is written, otherwise by the death day. When both are given, the death day
    goes in the summary and the deceased's notes. A lead from an index or compiler's list is also typed
-   `burial`; its date may be the death day, so check it when the act is read. Use `death` only for sources
+   `burial`; its date may be the death day, so check it when the act is read. **Three types only for registers (Michael, 23 Dec 2026, evening; issues log 402).** Any act from a book that
+   AGATHA files as a parish or convent register is typed `baptism`, `marriage` or `burial`, whatever the book is: a convent
+   necrology, a funeral-service book and a list of burials in a church are all `burial`. Say what the book is in the source
+   row's `source_subtype` and in the note, never in the event type. Use `death` only for sources
    that are not registers, such as tombs, obituaries, mourning cards, court records and family histories.
    Civil death acts stay `civil_death`.
 13. A participant is never blank. If a name cannot be supplied, say which kind of
