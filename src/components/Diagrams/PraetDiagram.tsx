@@ -145,9 +145,9 @@ const diagram: DiagramDef = {
       cfg: {
         name: 'Johan I van Vlaenderen',
         titleHeld: 'Lord of Praet',
-        dates: 'd. after 10 Sep 1439',
+        dates: 'last recorded 1455',
         tag: 'LORD OF PRAET',
-        body: "Son of Louis Friese and Marie van Ghistelle. Échevin du Franc 1393. Named at the battle of Brouwershaven (13 January 1426) in Philip the Good's Holland-Zeeland campaign, alongside Jan van Egmond — 'Jan van Vlaendren, de heere Van Praet' in the Kronyk van Jan van Dixmude; independently 'Jan van Vlaenderen, die heere van Praet ende van der Woestijne' in Despars. Issued own charter as Lord of Praet 10 Sep 1439. Married Johanna van Reygersvliet. Five documented children named individually in the Gen 4 row below.",
+        body: "Son of Louis Friese and Marie van Ghistelle. Lord of Praet and Woestine by 1420; still a squire in August 1424. Named at the battle of Brouwershaven (13 January 1426) in Philip the Good's Holland-Zeeland campaign, alongside Jan van Egmond — 'Jan van Vlaendren, de heere Van Praet' in the Kronyk van Jan van Dixmude; independently 'Jan van Vlaenderen, die heere van Praet ende van der Woestijne' in Despars. Issued own charter as Lord of Praet 10 Sep 1439. Married Johanna van Reygersvliet. Five documented children named individually in the Gen 4 row below.",
         src: 'Vredius (1643) p. 277 (Collecta Damhouderii fol. 276 T); Espinoy (1631), Livre 2, Ch. XXXI, p. 68; Gailliard T. I p. 257; de Smet, Recueil des chroniques de Flandre, T. III p. 39 (Kronyk van Jan van Dixmude); Despars, Cronijcke Vol. III pp. 298–299',
         color: '#4ade80',
         ev: 'direct',
@@ -211,7 +211,7 @@ const diagram: DiagramDef = {
       cfg: {
         name: 'Lisbette\nde Flandre',
         dates: 'm. Waleran de Landas',
-        body: "Daughter of Johan I. Married Waleran, Lord of Landas and Warlain. Named under guardianship with Lodewijk II and Landrada in the March 1442 Ghent partition following Johan I's death.",
+        body: "Daughter of Johan I. Married Waleran, Lord of Landas and Warlain. Named with Lodewijk II and Landrada when a guardian was appointed for the three at Ghent in March 1442. Their father was still living: he is recorded until 1455.",
         src: 'Vredius (1643) p. 279 (Grimarez MS)',
         color: '#4ade80',
         ev: 'married-out',
@@ -439,7 +439,7 @@ const diagram: DiagramDef = {
       x: 670,
       y: 214,
       maxWidth: 430,
-      text: "← Line continues through widow Marie van Ghistelle (Dame de Roosbeke et Sweveghem) and son Johan I — échevin du Franc 1393, knighted at Brouwershaven 1426.",
+      text: "← Line continues through widow Marie van Ghistelle (Dame de Roosbeke et Sweveghem) and son Johan I — lord of Praet by 1420, knighted at Brouwershaven 1426.",
       color: '#d4a830',
     },
     // Phase 3: maxWidth added so this no longer collides with the new
