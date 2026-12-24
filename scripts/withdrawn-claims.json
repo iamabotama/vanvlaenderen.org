@@ -48,6 +48,18 @@
       "pattern": "legal foothold|legal matter in\\s+holland|holland-zeeland legal matter",
       "why": "RAB TBO 184 nr 21300 f. 16r places the lord of Praet, not Philips, in Holland and Zeeland (issues log 403).",
       "since": "2026-12-23"
+    },
+    {
+      "id": "W09",
+      "pattern": "[ée]chevin du franc\\W{0,3}(in |en |by |, )?1393|schepen van het brugse vrije[^.]{0,60}\\b(in )?1393",
+      "why": "Jan of Praet is not shown to be alderman of the Franc in 1393; J.J. Gailliard cites no source (issues log 407).",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W10",
+      "pattern": "among victor's .{0,2}brothers|among the .{0,2}brothers.{0,3} in the 1420|one of victor's brothers in attendance|onder victors aanwezige .{0,2}broers|onder de .{0,2}broers.{0,3} in het huwelijkscontract",
+      "why": "The 1420 contract calls Jan of Praet kinsman and friend of both sides, not Victor's brother (issues log 408).",
+      "since": "2026-12-23"
     }
   ]
 }
