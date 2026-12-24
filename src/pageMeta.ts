@@ -60,14 +60,6 @@ export const PAGE_META: Record<string, PageMeta> = {
     ogDescription: 'Eight centuries of people who carried the Van Vlaenderen name, and the open question of who is family.',
     ogType: 'article',
   },
-  '/research/nieus-seals': {
-    title: 'Seals, Lions, and the Politics of a Surname | vanvlaenderen.org',
-    description: 'How twelfth-century Flemish noble seal culture illuminates the political and dynastic weight of territorial designations — and what that means for the Van Vlaenderen surname.',
-    canonical: 'https://vanvlaenderen.org/research/nieus-seals/',
-    ogTitle: 'Seals, Lions, and the Politics of a Surname',
-    ogDescription: 'Twelfth-century Flemish sigillography and the political meaning of territorial identity in the comital milieu.',
-    ogType: 'article',
-  },
   '/research/drincham-dossier': {
     title: 'Jan sans terre van Vlaenderen — Archival Dossier | vanvlaenderen.org',
     description: 'Primary source dossier for Jan sans terre van Vlaenderen and the Drincham line: the 1383 land grant, four documented generations in French Flanders, the Veurne epitaph, and the geographic-documentary case for the Volckerinckhove cluster.',

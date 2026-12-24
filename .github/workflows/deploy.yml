@@ -32,6 +32,9 @@ jobs:
       - name: Check i18n consistency (EN/NL names + evidence tiers)
         run: node scripts/check-i18n.mjs
 
+      - name: Check withdrawn claims
+        run: node scripts/check-withdrawn-claims.mjs
+
       - name: Build client bundle
         run: pnpm exec tsc -b && pnpm exec vite build
 

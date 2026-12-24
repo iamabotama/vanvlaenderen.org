@@ -25,7 +25,6 @@ import DocsPage from './pages/DocsPage';
 import BibliographyPage from './pages/BibliographyPage';
 import SurnameOriginsPage from './pages/SurnameOriginsPage';
 import BearersPage from './pages/BearersPage';
-import NieusSealPage from './pages/NieusSealPage';
 import DrinchamDossierPage from './pages/DrinchamDossierPage';
 import LicensePage from './pages/LicensePage';
 import Footer from './components/Footer/Footer';
@@ -73,7 +72,7 @@ export default function App() {
           <Route path="/research/bibliography"             element={<BibliographyPage />} />
           <Route path="/name/surname-origins"              element={<SurnameOriginsPage />} />
           <Route path="/name/bearers"                     element={<BearersPage />} />
-          <Route path="/research/nieus-seals"              element={<NieusSealPage />} />
+          <Route path="/research/nieus-seals"              element={<Navigate to="/research" replace />} />
           <Route path="/research/drincham-dossier"          element={<DrinchamDossierPage />} />
           <Route path="/lineage"                       element={<LineagePage />} />
           <Route path="/about"                         element={<AboutPage />} />
