@@ -1,12 +1,53 @@
 {
   "_about": "Claims and citations this project has withdrawn. If one reappears in a live file or on the site, the check fails. Canonical copy: Workflow/claims/withdrawn-claims.json; the site repo holds a copy in scripts/ (run claims_check.py sync). Matching is per line and ignores case. Never quote a withdrawn string in a live file: say what is true and point to the issues log.",
   "claims": [
-    { "id": "W01", "pattern": "corpus\\s+sigillatif", "why": "No such work. CSW is Devillers, Chartes du chapitre de Sainte-Waudru de Mons.", "since": "2026-12-23" },
-    { "id": "W02", "pattern": "sceaux et culture", "why": "Not a title by Nieus.", "since": "2026-12-23" },
-    { "id": "W03", "pattern": "AGR,?\\s*\\(?2017", "why": "Wrong publisher and year for Nieus's 2021 preprint.", "since": "2026-12-23" },
-    { "id": "W04", "pattern": "(pra[ae]t|baldwin|boudewijn).*36\\s*H\\s*15\\b|36\\s*H\\s*15\\b.*(pra[ae]t|baldwin|boudewijn)", "why": "That shelfmark is the 1193 seal of Arnulf I of Landas. Praat is DiBe 10996.", "since": "2026-12-23" },
-    { "id": "W05", "pattern": "(jaquemart|\\b1321\\b).{0,120}(seal[- ]?bearer|personal seal|\\bseal\\b(?! of the chapter))|(seal[- ]?bearer|personal seal).{0,120}(jaquemart|\\b1321\\b)", "why": "Jaquemart de Flandres sealed nothing; he is named for a house in Mons that owes a rent.", "since": "2026-12-23" },
-    { "id": "W06", "pattern": "nieus,?\\s*\\(?2017", "why": "The paper we use is a 2021 preprint. If his 2017 chapter is really meant, cite it in full.", "since": "2026-12-23" },
-    { "id": "W07", "pattern": "territorial (designations?|names)\\b.{0,120}\\b(political|dynastic|comital network)", "why": "Withdrawn with the seals article: Nieus does not discuss names or designations.", "since": "2026-12-23" }
+    {
+      "id": "W01",
+      "pattern": "corpus\\s+sigillatif",
+      "why": "No such work. CSW is Devillers, Chartes du chapitre de Sainte-Waudru de Mons.",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W02",
+      "pattern": "sceaux et culture",
+      "why": "Not a title by Nieus.",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W03",
+      "pattern": "AGR,?\\s*\\(?2017",
+      "why": "Wrong publisher and year for Nieus's 2021 preprint.",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W04",
+      "pattern": "(pra[ae]t|baldwin|boudewijn).*36\\s*H\\s*15\\b|36\\s*H\\s*15\\b.*(pra[ae]t|baldwin|boudewijn)",
+      "why": "That shelfmark is the 1193 seal of Arnulf I of Landas. Praat is DiBe 10996.",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W05",
+      "pattern": "(jaquemart|\\b1321\\b).{0,120}(seal[- ]?bearer|personal seal|\\bseal\\b(?! of the chapter))|(seal[- ]?bearer|personal seal).{0,120}(jaquemart|\\b1321\\b)",
+      "why": "Jaquemart de Flandres sealed nothing; he is named for a house in Mons that owes a rent.",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W06",
+      "pattern": "nieus,?\\s*\\(?2017",
+      "why": "The paper we use is a 2021 preprint. If his 2017 chapter is really meant, cite it in full.",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W07",
+      "pattern": "territorial (designations?|names)\\b.{0,120}\\b(political|dynastic|comital network)",
+      "why": "Withdrawn with the seals article: Nieus does not discuss names or designations.",
+      "since": "2026-12-23"
+    },
+    {
+      "id": "W08",
+      "pattern": "legal foothold|legal matter in\\s+holland|holland-zeeland legal matter",
+      "why": "RAB TBO 184 nr 21300 f. 16r places the lord of Praet, not Philips, in Holland and Zeeland (issues log 403).",
+      "since": "2026-12-23"
+    }
   ]
 }

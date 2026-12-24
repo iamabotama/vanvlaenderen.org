@@ -82,6 +82,12 @@ The research dossier pages currently have Notes & Bibliography sections with ref
 
 ## 📋 CHANGELOG
 
+### December 23, 2026 — Louis of Praet d. 1555; Philips's Holland matter corrected *(on mvf; pending push approval)*
+
+- Lodewijk IV (Louis of Praet): working death year 1555, held at Probable (was 1556 in the text and 1558 in the diagram). EN + NL, Praet dossier, lineage dossier, diagram, page meta.
+- Gap dossier: the "legal matter in Holland" of Philips corrected; the act (RAB TBO 184 nr. 21300, fol. 16r) puts the lord of Praet there. The emigration hypothesis built on it is removed, with note 4; later notes renumbered.
+- Surname origins and Louis Friese pages follow (EN + NL). The new NL strings are drafts and want a native read.
+
 ### July 19, 2026 — External-review response wave: Packets A–C (A+B DEPLOYED; C staged on mvf)
 Response to the external scholarly review (2026-07), prioritized plan agreed in chat.
 

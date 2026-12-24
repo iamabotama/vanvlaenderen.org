@@ -41,9 +41,9 @@ import LineageDiagram, { C, type DiagramDef } from './DiagramEngine';
 //     against the primary. (Earlier corrections: "after 1526" → 1553.)
 //   • Lodewijk III date corrected to New Year's 1490 (the "1488" reading is
 //     a conflation with Lodewijk II's death year — logged known error).
-//   • Lodewijk IV carries the 1555-vs-1558 death-year cross-flag
-//     (Verhoustraete/Vredius 1555 vs Gailliard tombstone "obiit MDLVIII";
-//     project preference 1558, held at Probable). Never 1556.
+//   • Lodewijk IV: working death year 1555, held at Probable (KBR ms. 7810
+//     f. 209v, the herald's copy of the Aalter tomb; Sanderus 8 Oct 1555).
+//     1556 and 1558 are the documented alternatives.
 //   • Two-Jacques discipline: the 15th-c. "Jaques de Flandre" (Damhouder's
 //     list) is distinct from Jacob van Vlaanderen (Joos's son) and did not
 //     inherit; his identification is not established.
@@ -339,10 +339,10 @@ const diagram: DiagramDef = {
       y: Y_GEN6,
       cfg: {
         name: 'Lodewijk IV\nvan Vlaenderen',
-        dates: 'd. 1555/1558 · m. Jossine van Praet',
+        dates: 'd. 1555 · m. Jossine van Praet',
         tag: 'GOLDEN FLEECE 1531',
-        body: "Grand Bailiff of Ghent and Bruges. Stadtholder of Holland, Zeeland and Utrecht 1544–46. Advisor to Emperor Charles V. The Aalter tomb preserves his full titulature. 1517 charter: holds 6 fiefs at Knesselare from the Wessegem seigneurie — direct territorial link to the Meetjesland. Death year cross-flagged: Vredius and Verhoustraete print 1555, but Gailliard reports the Aalter tombstone reading 'obiit MDLVIII' (1558); project working preference 1558, held at Probable.",
-        src: "Vredius p. 387 (Aalter tomb); Verhoustraete 1967; Gailliard, Bruges et le Franc, T. I p. 261; 1517 charter: De Raadt, Sceaux armoriés, I (1898) p. 456, as cited in C. Cawley, 'Medieval Lands', FMG",
+        body: "Grand Bailiff of Ghent and Bruges. Stadtholder of Holland, Zeeland and Utrecht 1544–46. Advisor to Emperor Charles V. The Aalter tomb preserves his full titulature. 1517 charter: holds 6 fiefs at Knesselare from the Wessegem seigneurie — direct territorial link to the Meetjesland. Death year: 1555 is the project's working date, held at Probable. The herald Cornelis Gailliard read 1555 on the Aalter tomb, and Sanderus gives 8 October 1555; 1556 and 1558, both in J.J. Gailliard's print, are the documented alternatives.",
+        src: "KBR ms. 7810, f. 209v (Aalter tomb); Vredius p. 387; Verhoustraete 1967; Gailliard, Bruges et le Franc, T. I p. 261; 1517 charter: De Raadt, Sceaux armoriés, I (1898) p. 456, as cited in C. Cawley, 'Medieval Lands', FMG",
         color: '#4ade80',
         ev: 'direct',
         titleHeld: 'Lord of Praet',
