@@ -175,6 +175,7 @@ function BelgiumPlan() {
       <h2 style={{ color: '#e8b830', marginTop: '2.5rem' }}>Location 4 — Bruges State Archives (Rijksarchief Brugge)</h2>
       <p style={{ color: '#aaa', fontSize: '0.85rem' }}>Thursday, April 2 · Appointment: webshop.arch.be/reservations · Case reference: 2026/0451 · Two seats: Michael + Constance</p>
       <p>The Bruges archivist has confirmed two Joos Van Vlaenderen estate records from 1547 and 1549 in the Brugse Vrije collection — the oldest known documents naming a Van Vlaenderen in the Meetjesland / West Flemish borderzone.</p>
+      <p style={{ color: '#aaa', fontSize: '0.85rem' }}>Answered since, and this page records what was asked in April 2026 rather than what is now known: the three bundles are a series of guardianship accounts of 1544 to 1549 for Joos&rsquo;s minor sons, not estate records of his own, and nr. 21301 belongs to another family by the archive&rsquo;s own booking sheet. Read from the project&rsquo;s photographs, November and December 2026.</p>
 
       {[
         { id: 'B-1', title: 'TBO 184 nr. 21300 (CONFIRMED)', body: 'Brugse Vrije. Staten van Goed. Eerste Reeks. Estate/guardianship account relating to Joos Van Vlaenderen, 1547. Read carefully for heirs, guardians, witnesses, property location, and any further Van Vlaenderen names.' },

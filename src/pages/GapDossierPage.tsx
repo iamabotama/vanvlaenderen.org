@@ -14,11 +14,12 @@ import { Cite } from '../components/Footnote';
 const notes = [
   {
     n: 1,
-    short: 'Rijksarchief Brugge, Brugse Vrije, TBO 184, nrs. 21300–21302 (1545–49) — the Honnelede wardship file. Consulted April 2026 (case 2026/0451).',
+    short: 'Rijksarchief Brugge, Brugse Vrije, TBO 184, nrs. 21300 and 21302 (1544–49) — the Honnelede wardship accounts. Consulted April 2026 (case 2026/0451).',
     full: (
       <>
-        Rijksarchief Brugge, Brugse Vrije, TBO 184, nrs. 21300&ndash;21302 (1545&ndash;49). The
-        Honnelede wardship file: Joos van Vlaenderen's minor sons Jacob and Philips as wards;
+        Rijksarchief Brugge, Brugse Vrije, TBO 184, nrs. 21300 and 21302 (1544&ndash;49). The
+        Honnelede wardship accounts: Joos van Vlaenderen's minor sons Jacob and Philips as wards.
+        Nr. 21301 belongs to another family by the archive's own booking sheet and is not part of the series;
         the entry on letters sent about Philips to the lord of Praet is at nr. 21300, fol. 16r. Consulted April 2026.
         Reference: case 2026/0451.{' '}<Link to="/research/bibliography#rab-tbo184-1547" className={researchStyles.refLink}>Bibliography entry →</Link>
       </>
@@ -239,7 +240,7 @@ export default function GapDossierPage() {
             <strong> senior direct line</strong> failed when Jan II van Vlaenderen died without issue on
             10 December 1545, predeceasing his father Lodewijk IV &mdash; but the line did not end there.
             The lordship and the surname passed to a documented collateral branch: Joos (Josse) van
-            Vlaenderen, son of Lodewijk II (d. before 30 Nov 1545, m. Martina van Moerkerke) &rarr; his son Jacob van
+            Vlaenderen, son of Lodewijk II (d. before 30 Nov 1544, m. Martina van Moerkerke) &rarr; his son Jacob van
             Vlaanderen (d. 1566), who received Praet and Woestijne at Aalter by act of 25 September 1550 and married
             Catharina van Boetzelaer &rarr; Lodewijk V van Vlaanderen, who died sonless on
             31 October 1591, in Calvinist exile &mdash; the last male of the titled line, with whom the
@@ -291,7 +292,7 @@ export default function GapDossierPage() {
           <h2>Evidence from the Gap Period</h2>
 
           <h3 style={{ color: 'var(--gold)', fontSize: '1.1rem', marginBottom: '0.75rem', marginTop: '1.5rem' }}>
-            Bruges State Archives, TBO 184, bundles 21300&ndash;21302 (1545&ndash;49) &mdash; the Honnelede wardship file <span className={`${researchStyles.evidenceLevel} ${researchStyles.levelAttested}`}>Directly Attested</span>
+            Bruges State Archives, TBO 184, bundles 21300 and 21302 (1544&ndash;49) &mdash; the Honnelede wardship file <span className={`${researchStyles.evidenceLevel} ${researchStyles.levelAttested}`}>Directly Attested</span>
           </h3>
           <p>
             Wardship and estate records naming Joos van Vlaenderen and his minor sons Jacob and Phillip
@@ -350,9 +351,10 @@ export default function GapDossierPage() {
             <strong>The named frontier.</strong> The title-focused sources follow only the title-holder
             and are silent &mdash; not negative &mdash; on the non-inheriting cadets. Three stand
             untraced: (1) <strong>Philips van Vlaenderen</strong>, Joos's younger son, a ward of the
-            Honnelede file until 1548;<Cite n={1} text={CITES[1]} repeat /> (2) the
-            <strong> three unnamed children of Lodewijk II</strong> &mdash; Verhoustraete records six
-            children but names only three;<Cite n={2} text={CITES[2]} repeat /> and (3) the issue of Joos's daughter{' '}
+            Honnelede file until at least October 1549, with a presentation in the chapter of the
+            Order of St John at Paris before September 1546 and a sailing for Malta on 8 June 1548;<Cite n={1} text={CITES[1]} repeat /> (2) his brother
+            <strong> Jaques</strong> &mdash; named in Gailliard's 1556 genealogy and nothing more, the
+            other two brothers of that generation having died without issue;<Cite n={2} text={CITES[2]} repeat /> and (3) the issue of Joos's daughter{' '}
             <strong>Philippote</strong> (female-line, so not surname-bearing, noted for completeness).
           </p>
           <p style={{ background: 'rgba(212, 168, 48, 0.06)', border: '1px solid rgba(212, 168, 48, 0.2)', borderRadius: '4px', padding: '1rem' }}>
@@ -424,7 +426,7 @@ export default function GapDossierPage() {
           <p>
             The titled continuation of Joos's branch is now traced to its 1591 terminus,<Cite n={2} text={CITES[2]} repeat />
             so the live target is the untitled cadets the title-record never follows: Philips van Vlaenderen
-            (a ward until 1548),<Cite n={1} text={CITES[1]} repeat /> the three unnamed children of Lodewijk II, and Philippote's issue.
+            (a ward until at least October 1549),<Cite n={1} text={CITES[1]} repeat /> his brother Jaques, and Philippote's issue.
             The series to search are parish, estate, and leenhof records 1545&ndash;1620, whether under{' '}
             <em>van Vlaenderen</em>, <em>de Flandre</em>, or a variant form. See the cadet-frontier
             section above for the scope caveat.

@@ -31,12 +31,14 @@ import LineageDiagram, { C, type DiagramDef } from './DiagramEngine';
 // Phase 3 changes (June 2026) — collateral continuation drawn explicitly:
 //   • The line did NOT end at Jan II (d. 10 Dec 1545): that ends only the
 //     SENIOR direct line. The lordship and surname passed to Joos's cadet
-//     branch — Joos (d. bef. 30 Nov 1545) → Jacob (Praet + Woestijne by act of
+//     branch — Joos (d. bef. 30 Nov 1544) → Jacob (Praet + Woestijne by act of
 //     25 Sept 1550; d. 1566) → Lodewijk V (d. sonless 31 Oct 1591 in exile,
 //     last male — the surname ends). New nodes 'jacob' and 'l5'.
-//   • Joos death date corrected (June 2026): before 30 Nov 1545 — the
-//     Honnelede wardship file (RAB TBO 184 nrs. 21300–21302) names him
-//     posthumously, earliest account year beginning St. Andrew's Day 1545.
+//   • Joos death date corrected (June 2026, revised Dec 2026): before
+//     30 Nov 1544 — the Honnelede wardship file (RAB TBO 184 nrs. 21300 and
+//     21302) names him posthumously, and its earliest account year runs from
+//     St Andrew's Day 1544 to St Andrew's eve 1545 (read on the manuscript,
+//     three readers; issues log 410).
 //     Verhoustraete's printed "1553" cites the same bundle and is corrected
 //     against the primary. (Earlier corrections: "after 1526" → 1553.)
 //   • Lodewijk III date corrected to New Year's 1490 (the "1488" reading is
@@ -305,10 +307,10 @@ const diagram: DiagramDef = {
       y: Y_GEN5,
       cfg: {
         name: 'Joos (Josse)\nvan Vlaenderen',
-        dates: 'd. bef. 30 Nov 1545',
+        dates: 'd. bef. 30 Nov 1544',
         titleHeld: 'Heer van Onlede, Beveren & Wijchuize',
         tag: 'CADET — LINE CONTINUES',
-        body: "Son of Lodewijk II. Inherited Onlede, Beveren, and Wijchuize after his brother Jean's death in 1523. Married Martina van Moerkerke; died before 30 November 1545 — his sons' wardship file names him posthumously, its earliest account year beginning St. Andrew's Day 1545 (the older printed death-year 1553 rests on the same bundle and is corrected against the original). When the senior line failed (Jan II d. 10 Dec 1545), the lordship and surname passed to his branch: his son Jacob received Praet and Woestijne in 1550 — the collateral continuation drawn below.",
+        body: "Son of Lodewijk II. Inherited Onlede, Beveren, and Wijchuize after his brother Jean's death in 1523. Married Martina van Moerkerke; died before 30 November 1544 — his sons' wardship file names him posthumously, its earliest account year running from St Andrew's Day 1544 to St Andrew's eve 1545 (the older printed death-year 1553 rests on the same bundle and is corrected against the original). When the senior line failed (Jan II d. 10 Dec 1545), the lordship and surname passed to his branch: his son Jacob received Praet and Woestijne in 1550 — the collateral continuation drawn below.",
         src: "Damhouder via Vredius p. 278; Verhoustraete, 'De heren van Praet te Oedelem,' Jaarboek 1967, pp. 101–113; Serrure 1863 (Vaderlandsch Museum Deel 5); RAB TBO 184 nrs. 21300–21302",
         color: '#4ade80',
         ev: 'direct',

@@ -412,4 +412,15 @@ Substantial content update to `/dna` to convert the page from general invitation
 - Initial multilingual implementation
 
 ---
+
+## 2026-12-24: the Praet cadets, Joos's death year and the TBO 184 bundles
+
+Redline approved by Michael 24 Dec 2026 (lane 3 Item 47; research-tree redline `Operational/overnight-runs/2026-12-24/lane3-item47/SITE-REDLINE-2026-12-24.md`). Seven files: `en.json`, `nl.json`, `GapDossierPage.tsx`, `PraetLineageDossierPage.tsx`, `PraetDiagram.tsx`, `DocsPage.tsx`, `bibliography.json`.
+- Philips is no longer "a ward until 1548": a ward until at least October 1549, presented in the chapter of the Order of St John at Paris before September 1546, sailing for Malta 8 June 1548 (issues log 410, 411).
+- Joos's death moves from before 30 Nov 1545 to **before 30 Nov 1544**, everywhere, EN and NL (the first Honnelede account runs St Andrew 1544 to St Andrew's eve 1545, read on the manuscript by three readers).
+- "The three unnamed children of Lodewijk II" is gone: all seven are named in Gailliard 1556 f. 197v, and Jehan of Onnele and Anthoine died without issue, so only **Jaques** is untraced beside Joos's line (GAP-08 closed; issues log 415).
+- TBO 184: the bundles are the Honnelede **guardianship accounts** of 1544-49, not Joos's own estate records of 1547 and 1549, and **nr. 21301 belongs to another family**. Citation ranges corrected from (1545-49) to (1544-49) in four places; `DocsPage` keeps its April 2026 ask list with a dated line saying what is now known.
+- Gates run in the sandbox: `check-i18n.mjs` and `check-withdrawn-claims.mjs` both pass. **`pnpm build` not run here** (no pnpm in the Cowork sandbox and no registry access); it is owed before any merge to main.
+
+---
 *See github.com/iamabotama/vanvlaenderen.org/commits/main for full commit history.*

@@ -66,6 +66,30 @@
       "pattern": "(dead by|d\\. before|died before|before) (the )?30 nov(ember)? 1543|account (year |of )?1543-44",
       "why": "The first Honnelede account (RAB TBO 184 nr 21300) runs from St Andrew 1544; Joos was dead by 30 November 1544 (issues log 410).",
       "since": "2026-12-24"
+    },
+    {
+      "id": "W12",
+      "pattern": "(jean|jehan) de flandre[^.]{0,80}(identical with|a close kinsman of) joos'?s father",
+      "why": "Jehan of Onnele is Joos's ELDER BROTHER, second son of Lodewijk II by Loyse van de Gruuthuse, dead without issue 1523 (Gailliard 1556, KBR ms 7810 f. 198r-v; Sanderus II p. 19). Serrure's Mer Loys is Lodewijk II. Issues log 415.",
+      "since": "2026-12-24"
+    },
+    {
+      "id": "W13",
+      "pattern": "jacob[^.]{0,60}nephew of lodew(yc|ijk) iv|nephew of lodewyc iv",
+      "why": "Jacob van Vlaanderen (Praet and Woestijne 1550) is Lodewijk IV's FIRST COUSIN: his father Joos is Lodewijk IV's uncle. Issues log 415.",
+      "since": "2026-12-24"
+    },
+    {
+      "id": "W14",
+      "pattern": "three unnamed children of lodew(ijk|yc) ii",
+      "why": "All seven children of Lodewijk II are named at Gailliard 1556 f. 197v (Loys, Jehan, Jaques, Anthoine, Josse, Loyse, Jehanne), and Jehan of Onnele and Anthoine died without issue, so only Jaques is untraced beside Joos's line. GAP-08 closed; issues log 415.",
+      "since": "2026-12-24"
+    },
+    {
+      "id": "W15",
+      "pattern": "brisure[^.]{0,80}billet[^.]{0,40}shoulder|billet[^.]{0,30}on the (lion'?s )?shoulder",
+      "why": "The billet is on the PAW and is a personal grant of Charles V to Lodewijk IV in 1531 (KBR ms 7810 f. 199v margin), not a Praet-line brisure. Issues log 419.",
+      "since": "2026-12-24"
     }
   ]
 }
