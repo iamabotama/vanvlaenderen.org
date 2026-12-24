@@ -1,4 +1,4 @@
-> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-24 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:fd7f698c86543b7c`
+> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-24 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:498cfb64204c9caa`
 
 ---
 name: vanvlaenderen-record-collection
@@ -17,7 +17,10 @@ description: >
   curator review. Do NOT use for the findings or source-note layers; this is the
   structured vital-records layer only.
 ---
-<!-- skill-revision: 2026-12-23.854ab482 -->
+<!-- skill-revision: 2026-12-24.b0cec86b -->
+
+<!-- Revised 2026-12-24 (Michael, 24 Dec 2026 14:38 PT): rail 7 and the min bar send a birth or marriage that is too recent to the
+waiting list; nothing found is dropped. -->
 
 <!-- Revised 2026-12-23, evening (Michael, 23 Dec 2026 20:13 PT): rail 12b gains the three-types sentence (every register AGATHA files as parish or
 convent gives baptism, marriage or burial, a necrology included; `death` stays for sources outside the registers). -->
@@ -400,7 +403,8 @@ require all of:
 - access-period gate (rail 7): a baptism/civil_birth must be MORE than 100 years
   old and a marriage/civil_marriage MORE than 75 years old (measured to the day
   when the act's full date is known, else the whole year must be past). Otherwise
-  do not emit. Deaths/burials are exempt.
+  do not emit it for the database: put it on the waiting list (rail 7), never leave
+  it in a run note. Deaths/burials are exempt.
 
 A zero-found sweep emits no record JSON and no tracker block (the block is retired;
 tell the curator which volume was swept with no hits). If something is missing on a found record, do NOT emit the JSON. Name
@@ -668,6 +672,17 @@ leaves such a surname as filed apart from its case.
    refuses a hand-entered PER row with a birth year inside 100 years and no death
    year. Never carry them to the site or any outbound document (ARCHITECTURE
    §3.10). The database is sign-in only; that is why names may stay in the record.
+   **Too recent is never dropped (Michael, 24 Dec 2026).** Whatever is found goes into the
+   database or onto the waiting list, nowhere else. A birth or marriage still inside its
+   period, from any source (an act, an index line, a card, a booklet, a tree, a relative),
+   goes on the list in `Research Findings/bearer-line/records-awaiting-access/`: first
+   `node "Workflow/waiting-list.mjs" find "<name>"`, then `add`, then `view`. Give the date,
+   place, everyone named, what the evidence is and the exact file and place it came from. If
+   the act is in hand, read it in full now and save the finished record there as
+   `opens-YYYY-MM-DD__<commune>-<type>-<year>.json`, with a copy of the image. A contributor
+   without the script gives the same facts in her handoff and the curator's thread adds them.
+   A sweep's close-out says how many entries it added, or "none too recent". A death found
+   on the way goes to the database as usual, however recent.
 8. Submitter notes are not record content. A note to the curator rides on the
    proposal (`submitter_note`), never inside the event; promote anything worth
    keeping into the record's own `notes` consciously.
