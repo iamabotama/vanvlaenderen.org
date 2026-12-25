@@ -51,11 +51,11 @@ export default function LouisFrieseLineagePage() {
           <p dangerouslySetInnerHTML={{ __html: t('louis_friese.intro_p1') }} />
         </section>
 
-        {/* ── Identity & 1373 Praet Acquisition ──────────── */}
+        {/* ── Identity & the Lordship of Praet ──────────── */}
         <section className={styles.section}>
           <h2>
             {t('louis_friese.praet_heading')}{' '}
-            <span className={`${researchStyles.evidenceLevel} ${researchStyles.levelAttested}`}>Directly Attested</span>
+            <span className={`${researchStyles.evidenceLevel} ${researchStyles.levelCorroborated}`}>Strongly Corroborated</span>
           </h2>
           <p dangerouslySetInnerHTML={{ __html: t('louis_friese.praet_p1') }} />
           <p dangerouslySetInnerHTML={{ __html: t('louis_friese.praet_p2') }} />
