@@ -90,6 +90,12 @@
       "pattern": "brisure[^.]{0,80}billet[^.]{0,40}shoulder|billet[^.]{0,30}on the (lion'?s )?shoulder",
       "why": "The billet is on the PAW and is a personal grant of Charles V to Lodewijk IV in 1531 (KBR ms 7810 f. 199v margin), not a Praet-line brisure. Issues log 419.",
       "since": "2026-12-24"
+    },
+    {
+      "id": "W16",
+      "pattern": "praet (and|en) woestijne (on|op) (christmas day|kerstdag) 1373|1373 praet (acquisition|donation|grant)|verwerving van praet (in|op 25 december) 1373|granted praet c\\.? ?1373|(grant|purchased?|bought|lordship|heerlijkheid)[^.|]{0,30}praet[^.|]{0,40}(on|op) 25 dec(ember|\\.)? 1373",
+      "why": "25 December 1373 is the date of the letters for WOESTINE (Grimarez in Vredius 1643, Probationes p. 276). No source in hand supports it for Praet, which was still the count's on 25 July 1379 (ARA Rolrekeningen 161). Issues log 444.",
+      "since": "2026-12-24"
     }
   ]
 }

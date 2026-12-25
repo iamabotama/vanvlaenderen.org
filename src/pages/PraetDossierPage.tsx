@@ -179,7 +179,7 @@ export default function PraetDossierPage() {
         <section className={styles.section}>
           <h2>Territorial Holdings: Praet and Woestine <span className={`${researchStyles.evidenceLevel} ${researchStyles.levelCorroborated}`}>Strongly Corroborated</span></h2>
           <p>
-            The Heerlijkheid Praet is documented as having ancient roots in Oedelem (now Beernem, West Flanders), held by the original van Praet baronial family from at least the twelfth century. A published genealogical study of the van Praet family records that in 1373 the leengoed of Praet in Oedelem was sold to Louis de Male, after which it passed as a grant to Louis Friese.<Cite n={5} text={CITES[5]} />
+            The Heerlijkheid Praet is documented as having ancient roots in Oedelem (now Beernem, West Flanders), held by the original van Praet baronial family from at least the twelfth century. A published genealogical study of the van Praet family records its sale to Louis de Male, after which it passed as a grant to Louis Friese, probably about 1379.<Cite n={5} text={CITES[5]} />
           </p>
           <p>
             The Woestine lordship (Woesten, West Flanders) accompanied Praet. Louis Friese's second wife, Maria van Ghistelles, held the lordships of Zweveghem and Rosebeke in her own right, styled <em>Dame Marie de Guistelles, Dame de Zweueghem et de Rosebeke</em>,<Cite n={2} text={CITES[2]} repeat /> strengthening the Praet branch's position in western Flanders.
@@ -189,7 +189,7 @@ export default function PraetDossierPage() {
         <section className={styles.section}>
           <h2>Marriage and Descent <span className={`${researchStyles.evidenceLevel} ${researchStyles.levelCorroborated}`}>Strongly Corroborated</span></h2>
           <p>
-            Two marriages are attested. The first wife is connected to La Woestine but is unnamed in the accessible sources. The second wife, Maria van Ghistelles, is named in the manuscript extracts — <em>dame Marie de Guistelles fille de messire Rogier</em><Cite n={1} text={CITES[1]} repeat /> — and the record of the founding grant <em>en avancement de son mariage avec Dame Marie de Guistelles</em> ties the marriage to the 25 December 1373 donation.<Cite n={2} text={CITES[2]} repeat /> From these marriages Louis Friese left at least one son, Johan I van Vlaenderen (lord of Praet), whose marriage to Johanna van Reygersvliet is recorded in the Van Hecke manuscript annotations.<Cite n={1} text={CITES[1]} loc="p. 277 (Van Hecke manuscript annotations)" repeat />
+            Two marriages are attested. The first wife is connected to La Woestine but is unnamed in the accessible sources. The second wife, Maria van Ghistelles, is named in the manuscript extracts — <em>dame Marie de Guistelles fille de messire Rogier</em><Cite n={1} text={CITES[1]} repeat /> — and the record of the founding grant <em>en avancement de son mariage avec Dame Marie de Guistelles</em> ties the marriage to the gift of Praet and Woestine, without a date.<Cite n={2} text={CITES[2]} repeat /> From these marriages Louis Friese left at least one son, Johan I van Vlaenderen (lord of Praet), whose marriage to Johanna van Reygersvliet is recorded in the Van Hecke manuscript annotations.<Cite n={1} text={CITES[1]} loc="p. 277 (Van Hecke manuscript annotations)" repeat />
           </p>
         </section>
 

@@ -14,7 +14,7 @@ import LineageDiagram, { C, type DiagramDef } from './DiagramEngine';
 //   • Karel renamed Karel II — disambiguates from Karel I, a direct
 //     bastard of Louis de Male documented in the cohort sidebar.
 //   • Upstream territorial context (Elverdinghe-Vlamertinghe held by
-//     Loys "le Hase" 1372–1396) added as wrapped annotation right of
+//     Loys "le Hase" 1373–1396) added as wrapped annotation right of
 //     Robrecht's card.
 //   • Karel II disambiguation note added as wrapped annotation right
 //     of Karel II's card.
