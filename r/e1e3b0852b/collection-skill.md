@@ -1,4 +1,4 @@
-> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-24 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:498cfb64204c9caa`
+> **Collection skill — snapshot for pasting into a thread.** Last synced 2026-12-28 from the canonical source `Van Vlaenderen research/Skills/vanvlaenderen-record-collection/SKILL.md`. The Drive home is the edit source; run `pnpm sync:skill` to refresh this snapshot. `sha256:61c8a465bd3349e8`
 
 ---
 name: vanvlaenderen-record-collection
@@ -17,7 +17,10 @@ description: >
   curator review. Do NOT use for the findings or source-note layers; this is the
   structured vital-records layer only.
 ---
-<!-- skill-revision: 2026-12-24.b0cec86b -->
+<!-- skill-revision: 2026-12-28.dfd971c2 -->
+
+<!-- Revised 2026-12-28 (Michael's rulings of 24 and 27 Dec 2026): rail 15 names half replaced, the act's form wins where two
+readers agree; rail 19 follows; rail 11 gains the citation for an index with no page or register (to-do 504 A). -->
 
 <!-- Revised 2026-12-24 (Michael, 24 Dec 2026 14:38 PT): rail 7 and the min bar send a birth or marriage that is too recent to the
 waiting list; nothing found is dropped. -->
@@ -704,6 +707,9 @@ leaves such a surname as filed apart from its case.
    volume's `bookpart_id` (rail 18). Never invent an image id, side or act number: give only
    what the table line and the viewer URL show, and put anything unreadable in the
    `notes`. Do not add a made-up ", viewer p. N, reg. Vnnn" tail.
+   **Exception: an index that gives no page or register** (Michael, 27 Dec 2026; the Gent, Ekkergem, Ukkel and Nevele
+   indexes). When its own leaf was not noted either, cite the line by image, side and line, with the words "index leaf
+   not recorded; no page or register in this index". Never use the words for an index that does give a page.
 12. `date_text` is verbatim; `date_iso` is derived. Put exactly what the clerk
    wrote in `date_text` (`19 8ber 1787`) and the machine date in `date_iso`
    (`1787-10-19`). **The Roman-numeral months are Latin ordinals from a calendar
@@ -797,11 +803,13 @@ leaves such a surname as filed apart from its case.
      is not work. Word the note so the supersession is legible, e.g.
      `"Index gives 24; two blind reads of the act both give 4. Readers' value stored; index
      value recorded here."`
-   - A NAME is different: on 4 Nov 2026 two blind readers agreed with each other and
-     were wrong four times (O008, O037, O043, O173). No number of machine reads settles
-     a name. When your reading differs from the index or the stored form, KEEP the
-     stored form, emit a `name_vs_index` flag with your reading as `alt_value`, and let
-     a human look at the image.
+   - A NAME: the act's form wins (Michael, 24 Dec 2026: "use record form where legible...it's almost always more
+     reliable than the index"; this replaces the 4 Nov names rule). Where two independent readers of the act agree on
+     a legible name, enter that form in `name_as_written`, `given` and `surname`, put the index form in the
+     participant's `append_notes`, and raise NO `name_vs_index` flag. This holds for spelling variants too, so in an
+     act-read batch it overrides rail 4's "nothing is rewritten". `canonical_surname` stays "Van Vlaenderen" for every
+     variant of the name. Bracket and flag a name only when the act is not legible (`reader_uncertain`) or the readers
+     disagree (`readers_disagree`).
    Do not build a finding on a flagged value, digit or name.
 16. Every named person enters the record (Michael, 2026-10-26). Rail 10 stops you
    inventing people; this rail stops you dropping them. Parents, spouses and
@@ -872,7 +880,8 @@ leaves such a surname as filed apart from its case.
    | (none, for the act), "field": "...", "reason": "...", "stored_value": "...",
    "alt_value": "...", "evidence": {...} } ]`. Raise one for: a field you marked uncertain or
    gave alternatives for (`reader_uncertain`); two reads that differ (`readers_disagree`); a
-   name that differs from the index even when the two readers agree (`name_vs_index`); a
+   name read by one reader only that differs from the index (`name_vs_index`; two readers who agree settle it, rail 15,
+   no flag); a
    date, age or act number from one read with no index value (`digit_single_read`); a
    which-act, which-column or struck-entry call (`structure`). `evidence` carries the
    readers' values and confidence, the index value, the image URL or Drive path and folio,
