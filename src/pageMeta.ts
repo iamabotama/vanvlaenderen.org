@@ -21,10 +21,10 @@ const DEFAULT_IMAGE = 'https://vanvlaenderen.org/assets/hero-background-rVYnRAiM
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
     title: 'Van Vlaenderen — Flemish Heritage & Family History Research',
-    description: 'Genealogical research tracing the Van Vlaenderen surname to Louis II de Male, Count of Flanders (1330–1384). Fourteen generations documented from Meetjesland to America.',
+    description: 'Genealogical research tracing the Van Vlaenderen surname to Louis II de Male, Count of Flanders (1330–1384). Thirteen generations traced from Meetjesland to America.',
     canonical: 'https://vanvlaenderen.org/',
     ogTitle: 'Van Vlaenderen — Flemish Heritage Research',
-    ogDescription: 'Tracing the Van Vlaenderen surname to Louis II de Male, Count of Flanders. Fourteen generations, archival evidence, Y-DNA research.',
+    ogDescription: 'Tracing the Van Vlaenderen surname to Louis II de Male, Count of Flanders. Thirteen generations, archival evidence, Y-DNA research.',
     ogType: 'website',
     ogImage: DEFAULT_IMAGE,
   },
@@ -157,11 +157,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     ogType: 'article',
   },
   '/lineage': {
-    title: 'Lineage — Fourteen Generations | vanvlaenderen.org',
-    description: 'The documented American lineage of the Van Vlaenderen / Van Flandern family: fourteen generations from Jeremiah Van Vlaenderen (~1575) to the present, with archival deep-links.',
+    title: 'Lineage — Thirteen Generations | vanvlaenderen.org',
+    description: 'The American lineage of the Van Vlaenderen / Van Flandern family: thirteen generations from Noe Van Vlaenderen of Oostwinkel to the present, with archival deep-links.',
     canonical: 'https://vanvlaenderen.org/lineage/',
-    ogTitle: 'Lineage — Fourteen Generations',
-    ogDescription: 'Fourteen documented generations from Flanders to America. Archival deep-links for each ancestor.',
+    ogTitle: 'Lineage — Thirteen Generations',
+    ogDescription: 'Thirteen generations from Flanders to America. Archival deep-links for each ancestor.',
     ogType: 'article',
   },
   '/about': {

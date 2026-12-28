@@ -3,7 +3,7 @@ import type { AncestorRecord } from './types';
 /**
  * vanVlaenderenLineage
  *
- * Ordered most-recent → oldest (Generation I → XIV).
+ * Ordered most-recent → oldest (Generation I → XIII, then XIV as a hypothesis).
  * This is the single source of truth for the /lineage page.
  *
  * STATUS KEY
@@ -154,23 +154,19 @@ export const vanVlaenderenLineage: AncestorRecord[] = [
     id: 12,
     generation: 'XIII',
     name: 'Noe Van Vlaenderen',
-    born: '~1605–1610',
+    born: '',
     parish: 'Oostwinkel',
     status: 'inferred',
-    birthRecord: { label: '~1605–1610' },
-    marriageRecord: { label: '~1632' },
-    comment: 'Earliest documented Oostwinkel ancestor. Birth and marriage dates inferred. Death date not yet established: an Oostwinkel Noe van Vlaenderen died on 12 March 1637 (probably the husband of Joanna Goethals) and another on 23 February 1664.',
+    comment: 'Earliest documented ancestor, named with Joanna Goethals at the baptisms of Petrus (1634) and Maria (1637) in Oostwinkel. His birth, marriage and parents are not known. Death date not yet established: an Oostwinkel Noe van Vlaenderen died on 12 March 1637 (probably the husband of Joanna Goethals) and another on 23 February 1664.',
   },
   {
     id: 13,
     generation: 'XIV',
-    name: 'Jeremiah Van Vlaendern',
-    born: '~1575',
-    parish: 'Unknown',
+    name: 'Baudewijn Van Vlaenderen (hypothesis)',
+    born: '',
+    parish: 'Oostwinkel',
     status: 'inferred',
-    birthRecord: { label: '~1575' },
-    marriageRecord: { label: '~1600' },
     comment:
-      'Earliest known ancestor. All dates inferred. Note spelling variant — no final -e in surname.',
+      "Leading hypothesis for Noe's father; no record found so far names Noe's parents. The rent books of Mosbeke, a lordship in Oostwinkel, show a homestead passing from the children of a Baudewijn to a Noe and his co-heirs (Rijksarchief Gent, Familiefonds 2481). In a transcription by Ronny Debbaut, a Noe, son of Baudewijn, gives his age as 54 in 1630 (Kasselrij Oudburg 2223; original not yet seen). Neither source shows that this Noe is the husband of Joanna Goethals.",
   },
 ];

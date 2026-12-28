@@ -216,8 +216,8 @@ export default function GapDossierPage() {
           </p>
           <p>
             <strong>The lower anchor</strong> — the Meetjesland parish cluster — is well established from the 1580s onward.
-            The earliest generation in the documented American line is Jeremiah van Vlaenderen, born approximately 1575
-            in the Meetjesland. The cluster concentrates in Waarschoot, Oostwinkel, Bassevelde, and adjacent parishes,
+            The earliest documented ancestor in the American line is Noe van Vlaenderen of Oostwinkel, whose son Petrus
+            was baptised there in 1634. The leading hypothesis for his father is a Baudewijn. The cluster concentrates in Waarschoot, Oostwinkel, Bassevelde, and adjacent parishes,
             with continuous parish-record coverage from the 1580s through Charles Louis van Vlaenderen's emigration in 1875.
             (The 1547 Bruges records in TBO 184, formerly read on this page as an early extension of this commoner anchor,
             are now identified as the wardship file of the Praet line's cadet branch and belong to the upper anchor instead
@@ -271,7 +271,8 @@ export default function GapDossierPage() {
             Van Vlaenderen Meetjesland cluster. The Wessegem seigneurie is the same lordship held by
             Victor van Vlaenderen and his sons in the 15th century. This charter therefore places a
             Praet-line van Vlaenderen in direct territorial contact with the research zone, holding rights
-            derived from Victor's former lordship, 58 years before Jeremiah's estimated birth.
+            derived from Victor's former lordship, 65 years before the name is recorded in the
+            Mosbeke rent book at Oostwinkel (1582).
           </p>
           <p>
             This charter does not establish a family connection between the Praet van Vlaenderens and
@@ -509,7 +510,7 @@ export default function GapDossierPage() {
             of 25 September 1550) and his wife Catharina van Boetzelaer held the Vrijhof, and
             Catharina's exile in 1567 marks the point at which the titled line's residence at Aalter
             ended. The titled line itself is now traced to its terminus &mdash; Lodewijk V's sonless
-            death in 1591 &mdash; so under this hypothesis Jeremiah's generation descends from one of
+            death in 1591 &mdash; so under this hypothesis the Meetjesland ancestors of the American line descend from one of
             the <em>non-inheriting</em> Praet cadets: Philips, the unnamed children of Lodewijk II,
             or a less-documented Aalter-area cadet (see the cadet-frontier section above). The gap
             would be closed by tracing those cadets into parish, estate, or leenhof records
