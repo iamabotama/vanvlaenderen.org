@@ -114,7 +114,7 @@ export const vanVlaenderenLineage: AncestorRecord[] = [
   {
     id: 9,
     generation: 'X',
-    name: 'Petrus (Raphael) Van Vlaenderen',
+    name: 'Petrus Van Vlaenderen',
     born: 'Aug 8, 1685',
     parish: 'Bassevelde',
     status: 'documented',
