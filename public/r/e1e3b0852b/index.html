@@ -93,7 +93,7 @@
   .sb-key{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
   .sb-bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:3px;min-width:70px}
   .sb-bar>i{display:block;height:100%;background:var(--ok)}
-  .sb table th,.sb table td{font-size:12px;padding:5px 7px}.sb .num{text-align:right;white-space:nowrap}
+  .sb table th,.sb table td{font-size:12px;padding:5px 7px}.sb .num{text-align:right;white-space:nowrap}.sb th.num{white-space:normal}
   .sb .note{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.45}
   .sb tr.sb-out td{color:var(--muted)}.sb tr.sb-out td b{font-weight:600}.sb details{margin:10px 0 0}.sb details table{margin-top:6px}
   .cv-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted);margin:0 0 10px}
@@ -2051,9 +2051,9 @@ const SB_STAGE=[
   {k:1,t:"1. Books not yet identified",d:"Van Vlaenderen records, no book list yet",c:"#c9c2b2"},
   {k:2,t:"2. Books identified, none swept",d:"book list in, no sweep started",c:"var(--accent2)"},
   {k:3,t:"3. Sweeping, leads being read",d:"at least one book swept or started; how deep is in the table below",c:"var(--warn)"}];
-const SB_ERA_STATUS=[["closed","Closed","every sweepable book swept, no unread lead dated in it"],["in_progress","In progress","at least one book swept or started"],["not_started","Not started","books online, none swept"],["not_online","Not online","books listed, none online"],["no_books_listed","No books listed",""]];
+const SB_ERA_STATUS=[["closed","Closed","every sweepable book swept, no readable unread lead dated in it"],["in_progress","In progress","at least one book swept or started"],["not_started","Not started","books online, none swept"],["not_online","Not online","books listed, none online"],["no_books_listed","No books listed",""]];
 const SB_PANELS={depth:["v_tracker_commune_depth","municipality_id,name,best_tier,era,era_label,status,leads_unread"],
-  review:["v_tracker_review_surfaced","*"],pulse:["v_tracker_goal_pulse","*"],flags:["v_tracker_flag_flows","*"],flows:["v_tracker_flows","*"]};
+  review:["v_tracker_review_surfaced","*"],pulse:["v_tracker_goal_pulse","*"],flags:["v_tracker_flag_flows","*"],flows:["v_tracker_flows","*"],outside:["v_tracker_leads_outside","why,no_image"]};
 async function sbPanel(k,view,cols){
   const {data,error}=await sb.from(view).select(cols);
   TH_X[k]=error?{err:error.message}:{rows:data||[]};renderMetrics();
@@ -2078,6 +2078,12 @@ function sbBar(done,total){const p=total>0?Math.min(100,100*done/total):0;return
 function sbOf(done,total){return `${sbN(done)} <span class="muted" style="font-weight:400">of ${sbN(total)}</span>${sbBar(Number(done),Number(total))}`;}
 function sbOfPlain(done,total){return `${sbN(done)} <span class="muted" style="font-weight:400">of ${sbN(total)}</span>`;}
 function sbWait(k,what){const x=TH_X[k];if(!x)return `<p class="note">Loading ${esc(what)}&hellip;</p>`;if(x.err)return `<p class="note">${esc(what)} could not load: ${esc(x.err)}</p>`;return "";}
+function sbOutside(){
+  const w=sbWait("outside","the leads outside the tiers");if(w)return w;
+  const R=TH_X.outside.rows,n=k=>R.filter(r=>k.includes(r.why)).length;if(!R.length)return "";
+  const p=[[n(["no_book_list","no_place"]),"in places with no book list yet"],[n(["after_1920"]),"after 1920"],[n(["parish_after_1796"]),"in church registers after 1796"],[n(["no_year"]),"without a year"],[n(["other"]),"other"]].filter(x=>x[0]);
+  return `<p class="note"><b>Unread leads in neither tile: ${sbN(R.length)}.</b> ${p.map(x=>sbN(x[0])+" "+x[1]).join(", ")}. They have no tier. A lead moves into a tile when its place gets a book list, or the lead a year.</p>`;
+}
 function renderMetrics(){
   const el=$("#c_metrics");if(!el)return;
   if(TH_ERR){el.innerHTML=`<p class="msg err show">Scoreboard could not load: ${esc(TH_ERR)} <span class="link" onclick="loadScoreboard()">try again</span></p>`;return;}
@@ -2095,7 +2101,7 @@ function renderMetrics(){
   const nComm=comm.length+s1.size;
   const sum=(k,rows)=>(rows||tiers).reduce((a,r)=>a+Number(r[k]||0),0);
   const W=tiers.filter(r=>r.in_worked_set),O=tiers.filter(r=>!r.in_worked_set);
-  const T={ev:sum("live_vv_events"),acts:sum("acts_read"),lead:sum("lead_unread"),img:sum("act_held_image_owed"),rd:sum("act_held_read_owed"),nn:sum("no_act_no_index"),owed:sum("index_link_owed"),off:sum("unavailable"),
+  const T={ev:sum("live_vv_events"),acts:sum("acts_read"),lead:sum("lead_unread")-sum("lead_no_image"),noimg:sum("lead_no_image"),img:sum("act_held_image_owed"),rd:sum("act_held_read_owed"),nn:sum("no_act_no_index"),owed:sum("index_link_owed"),off:sum("unavailable"),
     wsb:sum("sweepable_books",W),wss:sum("sweepable_swept",W),wic:sum("idx_cov_regs",W),wics:sum("idx_cov_swept",W),wneg:sum("sweepable_negative",W)};
   const best={};comm.forEach(r=>{best[r.tier]=(best[r.tier]||0)+1;});
   const stack=SB_STAGE.map(s=>`<i style="width:${nComm?100*st[s.k]/nComm:0}%;background:${s.c}" title="${esc(s.t)}: ${st[s.k]}"></i>`).join("");
@@ -2106,17 +2112,20 @@ function renderMetrics(){
     const byM={};D.forEach(r=>{(byM[r.municipality_id]=byM[r.municipality_id]||{})[r.era]=r.status;});
     const nest={pre:0,par:0,civ:0};Object.values(byM).forEach(m=>{if(m[1]==="closed")nest.pre++;if((m[1]==="closed"||m[1]==="no_books_listed")&&m[2]==="closed")nest.par++;if(m[3]==="closed")nest.civ++;});
     depth=`<table><thead><tr><th>Era</th>${SB_ERA_STATUS.map(s=>`<th class="num" title="${esc(s[2])}">${esc(s[1])}</th>`).join("")}</tr></thead><tbody>${[[1,"Before 1650"],[2,"1650 to 1796"],[3,"1796 to 1920"]].map(e=>`<tr><td>${e[1]}</td>${SB_ERA_STATUS.map(s=>`<td class="num">${sbN(cnt[e[0]+":"+s[0]]||0)}</td>`).join("")}</tr>`).join("")}</tbody></table>
-    <p class="note"><b>Depth.</b> Closed before 1650: ${sbN(nest.pre)} communes. Closed for the parish era (before 1650 and 1650 to 1796; a commune with no book listed before 1650 counts on its 1650 to 1796 books): ${sbN(nest.par)}. Closed for the civil era: ${sbN(nest.civ)}. An era closes when every book that can need a sweep is swept and no unread lead is dated in it; index links owed, acts waiting for an image link and books not online do not hold it open.</p>`;}
+    <p class="note"><b>Depth.</b> Closed before 1650: ${sbN(nest.pre)} communes. Closed for the parish era (before 1650 and 1650 to 1796; a commune with no book listed before 1650 counts on its 1650 to 1796 books): ${sbN(nest.par)}. Closed for the civil era: ${sbN(nest.civ)}. An era closes when every book that can need a sweep is swept and no unread lead that can be read is dated in it; leads with no image online, index links owed, acts waiting for an image link and books not online do not hold it open.</p>`;}
+  const sbR=[["to_digitise","still to be digitised"],["lost_ww1","lost in the First World War"],["gap","gap"],["not_recorded","reason not recorded"]].map(r=>[sum("no_image_"+r[0]),r[1]]);
+  const sbMiss=sbR.reduce((a,r)=>a+r[0],0),sbWhy=sbR.filter(r=>r[0]).map(r=>sbN(r[0])+" "+r[1]).join(", ")||"none";
   const heads=[["Acts in hand",sbOf(T.acts,T.ev),"of the Van Vlaenderen events in the table"],
     ["Books swept, Tiers 1 to 6",sbOf(T.wss,T.wsb),`books that can need a sweep: index books and registers no index covers. Index-covered registers, not counted: ${sbN(T.wic)} (${sbN(T.wics)} cleared through their index)`],
-    ["Leads unread",sbN(T.lead),"known from an index, no act yet"],
+    ["Leads unread",sbN(T.lead),"known from an index, act not read yet"],
+    ["No image online",sbN(T.noimg),`unread leads with no register to read at AGATHA or FamilySearch: ${sbN(sum("no_image_recent"))} after 1900; ${sbN(sum("no_image_after_last")+sum("no_image_before_first"))} before the first or after the last register online; ${sbN(sbMiss)} in a register listed but missing (${esc(sbWhy)}). A lead goes back to Leads unread by itself when a register is added.`],
     ["Act held, image link owed",sbN(T.img),"original record cited, no image link on it"],
     ["Index links owed",sbN(T.owed),"acts in hand still missing their index link"]]
     .map(h=>`<div class="sb-stage"><div class="lbl">${h[0]}</div><div class="val">${h[1]}</div><div class="lbl">${h[2]}</div></div>`).join("");
-  const row=(r,worked)=>`<tr${worked?"":' class="sb-out"'}><td><b>${r.tier}</b></td><td>${esc(TIER_DEF[r.tier]||r.label)}<div class="muted" style="font-size:11px">${esc(r.label)}</div></td><td class="num">${sbN(best[r.tier]||0)}</td><td>${worked?sbOf(r.sweepable_swept,r.sweepable_books):sbOfPlain(r.sweepable_swept,r.sweepable_books)}</td><td class="num">${sbN(r.idx_cov_regs)} <span class="muted">(${sbN(r.idx_cov_swept)} cleared)</span></td><td>${sbOf(r.acts_read,r.live_vv_events)}</td><td class="num">${sbN(r.lead_unread)}</td><td class="num">${sbN(r.act_held_image_owed)}</td><td class="num">${sbN(r.index_link_owed)}</td><td class="num">${sbN(r.unavailable)}</td></tr>`;
+  const row=(r,worked)=>`<tr${worked?"":' class="sb-out"'}><td><b>${r.tier}</b></td><td>${esc(TIER_DEF[r.tier]||r.label)}<div class="muted" style="font-size:11px">${esc(r.label)}</div></td><td class="num">${sbN(best[r.tier]||0)}</td><td>${worked?sbOf(r.sweepable_swept,r.sweepable_books):sbOfPlain(r.sweepable_swept,r.sweepable_books)}</td><td class="num">${sbN(r.idx_cov_regs)} <span class="muted">(${sbN(r.idx_cov_swept)} cleared)</span></td><td>${sbOf(r.acts_read,r.live_vv_events)}</td><td class="num">${sbN(r.lead_unread-(r.lead_no_image||0))}</td><td class="num">${sbN(r.lead_no_image)}</td><td class="num">${sbN(r.act_held_image_owed)}</td><td class="num">${sbN(r.index_link_owed)}</td><td class="num">${sbN(r.unavailable)}</td></tr>`;
   const rows=W.map(r=>row(r,true)).join("");
-  const tot=`<tr><td></td><td><b>Tiers 1 to 6</b></td><td class="num"><b>${sbN(W.reduce((a,r)=>a+(best[r.tier]||0),0))}</b></td><td>${sbOf(T.wss,T.wsb)}</td><td class="num"><b>${sbN(T.wic)}</b></td><td>${sbOf(sum("acts_read",W),sum("live_vv_events",W))}</td><td class="num"><b>${sbN(sum("lead_unread",W))}</b></td><td class="num"><b>${sbN(sum("act_held_image_owed",W))}</b></td><td class="num"><b>${sbN(sum("index_link_owed",W))}</b></td><td class="num"><b>${sbN(sum("unavailable",W))}</b></td></tr>`;
-  const outRows=`<tr><td colspan="10" class="muted" style="font-size:11px;padding-top:8px">Outside the worked set (not in the percentage)</td></tr>`+O.map(r=>row(r,false)).join("");
+  const tot=`<tr><td></td><td><b>Tiers 1 to 6</b></td><td class="num"><b>${sbN(W.reduce((a,r)=>a+(best[r.tier]||0),0))}</b></td><td>${sbOf(T.wss,T.wsb)}</td><td class="num"><b>${sbN(T.wic)}</b></td><td>${sbOf(sum("acts_read",W),sum("live_vv_events",W))}</td><td class="num"><b>${sbN(sum("lead_unread",W)-sum("lead_no_image",W))}</b></td><td class="num"><b>${sbN(sum("lead_no_image",W))}</b></td><td class="num"><b>${sbN(sum("act_held_image_owed",W))}</b></td><td class="num"><b>${sbN(sum("index_link_owed",W))}</b></td><td class="num"><b>${sbN(sum("unavailable",W))}</b></td></tr>`;
+  const outRows=`<tr><td colspan="11" class="muted" style="font-size:11px;padding-top:8px">Outside the worked set (not in the percentage)</td></tr>`+O.map(r=>row(r,false)).join("");
   // ruling (b): sweep method of the registers in the denominator
   const meth=`<table><thead><tr><th>Tier</th><th class="num">Walked page by page</th><th class="num">Cleared through its index only</th><th class="num">Complete, method not recorded</th><th class="num">Not swept</th><th class="num">Index-covered registers</th></tr></thead><tbody>${tiers.map(r=>`<tr${r.in_worked_set?"":' class="sb-out"'}><td><b>${r.tier}</b></td><td class="num">${sbN(r.reg_walked)}</td><td class="num">${sbN(r.reg_index_only)}</td><td class="num">${sbN(r.reg_method_unrecorded)}</td><td class="num">${sbN(r.reg_not_swept)}</td><td class="num">${sbN(r.idx_cov_regs)} <span class="muted">(${sbN(r.idx_cov_swept)} cleared)</span></td></tr>`).join("")}</tbody></table>
    <p class="note"><b>How the registers were swept.</b> Registers that count toward "books swept". "Cleared through its index only": an index lists the principals, so a Van Vlaenderen who was the mother, a godparent or a witness may still be in the register. Index-covered registers are never walked (ruling of 19 Nov); they are shown on their own and cleared when their index is swept.</p>`;
@@ -2124,7 +2133,7 @@ function renderMetrics(){
   let flows=sbWait("flags","the weekly flows");
   if(!flows){const F=TH_X.flags.rows.slice().sort((a,b)=>a.week_start<b.week_start?1:-1).slice(0,4);
     const S=TH_X.flows&&TH_X.flows.rows&&TH_X.flows.rows.length&&TH_X.flows.rows[0].from_snapshot?TH_X.flows.rows:null;
-    const lbl={acts_read:"Acts in hand",live_vv_events:"Van Vlaenderen events",swept:"Books swept (all)",sweepable_swept:"Books swept that count",lead_unread:"Leads unread",act_held_image_owed:"Image links owed",flags_open:"Open review flags",leads_read:"Leads read",new_leads_found:"New leads found",new_events:"New events",acts_newly_in_hand:"Acts newly in hand",flags_opened:"Flags opened",flags_closed:"Flags closed",batches_staged_not_applied:"Batches staged, not applied",amendments_applied:"Amendments applied"};
+    const lbl={acts_read:"Acts in hand",live_vv_events:"Van Vlaenderen events",swept:"Books swept (all)",sweepable_swept:"Books swept that count",lead_unread:"Leads unread, with and without an image online",act_held_image_owed:"Image links owed",flags_open:"Open review flags",leads_read:"Leads read",new_leads_found:"New leads found",new_events:"New events",acts_newly_in_hand:"Acts newly in hand",flags_opened:"Flags opened",flags_closed:"Flags closed",batches_staged_not_applied:"Batches staged, not applied",amendments_applied:"Amendments applied"};
     flows=`<table><thead><tr><th>Week from</th><th class="num">Flags opened</th><th class="num">Flags closed</th><th class="num">Amendments applied</th></tr></thead><tbody>${F.map(f=>`<tr><td>${esc(f.week_start)}</td><td class="num">${sbN(f.flags_opened)}</td><td class="num">${sbN(f.flags_closed)}</td><td class="num">${sbN(f.amendments_applied)}</td></tr>`).join("")}</tbody></table>`+
       (S?`<p class="note" style="margin-top:8px"><b>Since the last snapshot</b> (${esc(S[0].from_snapshot)} to ${esc(S[0].to_snapshot)})</p><table><tbody>${S.map(f=>`<tr><td>${esc(lbl[f.metric]||f.metric)}</td><td class="num">${f.change==null?"":(Number(f.change)>0?"+":"")+sbN(f.change)}</td><td class="num muted">${f.to_value==null?"":sbN(f.from_value)+" to "+sbN(f.to_value)}</td></tr>`).join("")}</tbody></table>`
         :`<p class="note">Week-on-week changes in acts, leads and books come from the weekly snapshot${TH_X.flows&&TH_X.flows.err?" (kept in tracker-baselines.tsv)":" (a second snapshot is needed first)"}.</p>`);}
@@ -2154,8 +2163,9 @@ function renderMetrics(){
    <h4>How deep each commune is closed <span class="muted" style="font-weight:400">(communes per era)</span></h4>${depth}
    <h4>Overall</h4><div class="sb-stages">${heads}</div>
    <p class="note">Also not a lead: ${sbN(T.rd)} act${T.rd===1?"":"s"} with an image link, not yet transcribed or linked to the folio; ${sbN(T.nn)} record${T.nn===1?"":"s"} with neither an original-record nor an index source (to repair).</p>
+   ${sbOutside()}
    <h4>By priority tier</h4>
-   <table><thead><tr><th>Tier</th><th>What puts a commune here</th><th class="num">Communes</th><th>Books swept</th><th class="num">Index-covered registers</th><th>Acts in hand</th><th class="num">Leads unread</th><th class="num">Image links owed</th><th class="num">Index links owed</th><th class="num">Books not online</th></tr></thead><tbody>${rows}${tot}${outRows}</tbody></table>
+   <table><thead><tr><th>Tier</th><th>What puts a commune here</th><th class="num">Communes</th><th>Books swept</th><th class="num">Index-covered registers</th><th>Acts in hand</th><th class="num">Leads unread</th><th class="num">No image online</th><th class="num">Image links owed</th><th class="num">Index links owed</th><th class="num">Books not online</th></tr></thead><tbody>${rows}${tot}${outRows}</tbody></table>
    <h4>How the registers were swept</h4>${meth}
    <h4>This week</h4>${flows}
    <h4>Goal pulse</h4>${pulse}
@@ -2286,6 +2296,8 @@ function cvAgathaUrl(vol){
     ? 'https://agatha.arch.be/en/search/genealogie/'+encodeURIComponent(vol.bookpart_id)
     : null))) || null;
 }
+function cvIsFs(vol){return !!vol&&vol.host==="familysearch";}
+function cvFsText(vol){return `FamilySearch: ${vol.volume_title||"title not recorded"}${(vol.image_groups||[]).length?` (film ${vol.image_groups.join(", ")})`:""}${vol.opened===false?"; from the title, not opened yet":""}`;}
 function cvVolPill(cid,vol){
   const st=VSTATE[vol.searched||"not_started"]||VSTATE.not_started,na=vol.available===false;
   return `<div class="cv-vol" onclick="cvOpenVol('${esc(cid)}','${esc(vol.vid)}')">`
@@ -2295,6 +2307,7 @@ function cvVolPill(cid,vol){
     +`${na?'<span class="vbadge gap">not digitized</span>':''}`
     +`${vol.derived?'<span class="vbadge verify" title="Reconstructed — verify">verify</span>':''}`
     +`${cvAgathaUrl(vol)?'<span class="vbadge" title="Open on AGATHA">&#128279;</span>':''}`
+    +`${cvIsFs(vol)?`<span class="vbadge" title="${esc(cvFsText(vol))}">FamilySearch</span>`:''}`
     +`</div>`;
 }
 async function cvBulkIndexComplete(cid){
@@ -2322,7 +2335,7 @@ function cvVolsHtml(urows){
       out+=`<div class="cv-seg-lbl">${esc(lbl)} &mdash; index books <span class="muted">(${idx.length})</span>${bulk}</div><div class="cv-vols">${idx.map(v=>cvVolPill(r.coverage_id,v)).join("")}</div>`;}
     if(reg.length)out+=`<div class="cv-seg-lbl">${esc(lbl)} &mdash; registers <span class="muted">(${reg.length})</span></div><div class="cv-vols">${reg.map(v=>cvVolPill(r.coverage_id,v)).join("")}</div>`;
   });
-  out+=`<div class="cv-src">Source: Rijksarchief Belgi&euml;, AGATHA &mdash; register inventory for this unit. Click a volume to set its search status.</div>`;
+  out+=`<div class="cv-src">Source: Rijksarchief Belgi&euml;, AGATHA &mdash; register inventory for this unit; lines marked FamilySearch are films there. Click a volume to set its search status.</div>`;
   return out;
 }
 function cvEnsurePop(){
@@ -2347,7 +2360,7 @@ function cvOpenVol(cid,vid){
   const meta=`${vol.derived?'<span class="vbadge verify">reconstructed — verify</span> ':''}${vol.available===false?'<span class="vbadge gap">not digitized</span> ':''}`;
   const note=vol.note?`<div class="kv" style="margin-top:6px"><b>Note:</b> ${esc(vol.note)}</div>`:"";
   const _au=cvAgathaUrl(vol);
-  const agatha=_au?`<div style="margin:8px 0"><a href="${esc(_au)}" target="_blank" rel="noopener">View on AGATHA &#8599;</a></div>`:`<div class="muted" style="margin:8px 0;font-size:12px">No AGATHA link for this volume.</div>`;
+  const agatha=_au?`<div style="margin:8px 0"><a href="${esc(_au)}" target="_blank" rel="noopener">View on AGATHA &#8599;</a></div>`:cvIsFs(vol)?`<div style="margin:8px 0;font-size:12px">${esc(cvFsText(vol))}</div>`:`<div class="muted" style="margin:8px 0;font-size:12px">No AGATHA link for this volume.</div>`;
   let controls="";
   if(canWrite){
     const stateBtns=Object.keys(VSTATE).map(k=>`<button type="button" class="ghost cvst${k===cur?' on':''}" data-s="${k}" onclick="cvPickState(this)">${esc(VSTATE[k].t)}</button>`).join(" ");
@@ -2394,6 +2407,7 @@ async function cvLoadVolEvents(cid,vid){
         const rv=(r.segments.registers||[]).find(v=>{const sp=cvSpan(v.span);return sp[0]!=null&&ev.year>=sp[0]&&ev.year<=sp[1];});
         const rurl=rv&&cvAgathaUrl(rv);
         if(rurl)reg=` <a href="${esc(rurl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Open the register that should hold this act (then open the record and add register details)">register &#8599;</a>`;
+        else if(cvIsFs(rv))reg=` <span class="muted" title="${esc(cvFsText(rv))}">FamilySearch</span>`;
       }
       return `<div class="cv-vol" onclick="openRecord('${esc(ev.event_id)}')"><span class="vspan">${ev.year||""}</span> <span>${esc(String(ev.summary||ev.event_type||"").slice(0,60))}</span> ${b}${reg}</div>`;
   };
@@ -2408,14 +2422,14 @@ function cvAddHere(cid,vid){
   CV_ADD_CTX={municipality_id:r.muni,parish_id:(r.scope_kind==="parish"?r.parish_id:null),
     event_type:ev2type[r.record_class]||r.record_class,record_class:r.record_class,
     span:vol.span||"",register_url:cvAgathaUrl(vol),bookpart_id:vol.bookpart_id||null,vol_kind:(vid[0]==="i"?"index":"register"),
-    place:place,class_label:clsLabel};
+    place:place,class_label:clsLabel,fs:cvIsFs(vol)?cvFsText(vol):null};
   cvClosePop();gotoTab("add");cvRenderCtx();const t=$("#pj_text");if(t)t.focus();
 }
 function cvRenderCtx(){
   const el=$("#cv_ctx");if(!el)return;
   if(!CV_ADD_CTX){el.className="hide";el.innerHTML="";return;}
   const c=CV_ADD_CTX;
-  const link=c.register_url?`<a href="${esc(c.register_url)}" target="_blank" rel="noopener">open register &#8599;</a>`:'<span class="muted">no register link</span>';
+  const link=c.register_url?`<a href="${esc(c.register_url)}" target="_blank" rel="noopener">open register &#8599;</a>`:`<span class="muted">${esc(c.fs||"no register link")}</span>`;
   el.className="";
   el.style.cssText="margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--chip)";
   el.innerHTML=`<div style="font-size:12px"><b>Adding to:</b> ${esc(c.place)} &middot; ${esc(c.class_label||"")} ${esc(c.span||"")} &nbsp; ${link} `
